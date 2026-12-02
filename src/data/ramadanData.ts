@@ -52,8 +52,8 @@ export const RESTAURANT_INFO = {
   location: "Dubai, United Arab Emirates",
   address: "Al Hudaiba, Jumeirah Beach Road, Dubai, UAE",
   phone: "+971 4 398 7654",
-  whatsapp: "+971501234567",
-  whatsappUrl: "https://wa.me/971501234567?text=Assalam%20Alaikum%2C%20I%20would%20like%20to%20enquire%20about%20Qissa%20Ramadan%20offerings",
+  whatsapp: "+971544243690",
+  whatsappUrl: "https://wa.me/971544243690",
   instagram: "@qissarestaurant",
 };
 

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { RESTAURANT_INFO } from "@/data/ramadanData";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface HamburgerMenuModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
   const router = useRouter();
   const [isClosing, setIsClosing] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
+
+  useBodyScrollLock(shouldRender);
 
   useEffect(() => {
     if (isOpen) {
@@ -86,7 +89,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-black/15 backdrop-blur-[1px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-40 bg-black/15 backdrop-blur-[1px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -98,7 +101,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Navigation Menu"
-            className={`pointer-events-auto absolute top-[12px] right-[12px] z-50 w-[314px] h-[326px] py-[10px] rounded-[34px] flex flex-col isolate select-none figma-hamburger-glass ${
+            className={`pointer-events-auto absolute top-[12px] right-[12px] z-50 w-[min(314px,calc(100%-24px))] h-[326px] py-[10px] rounded-[34px] flex flex-col isolate select-none figma-hamburger-glass ${
               isClosing ? "ios-popover-close" : "ios-popover-open"
             }`}
           >

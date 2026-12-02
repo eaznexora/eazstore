@@ -11,20 +11,22 @@ export interface UserProfile {
 interface ProfileContextType {
   profile: UserProfile;
   updateProfile: (newProfile: UserProfile) => void;
+  clearProfile: () => void;
   isHydrated: boolean;
 }
 
 const LOCAL_STORAGE_PROFILE_KEY = "qissa_user_profile";
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: "Ameen Sarguroh",
-  phone: "+971 50924 1052",
-  address: "Greenview 1, 4th floor, Room 406",
+  name: "",
+  phone: "",
+  address: "",
 };
 
 const ProfileContext = createContext<ProfileContextType>({
   profile: DEFAULT_PROFILE,
   updateProfile: () => {},
+  clearProfile: () => {},
   isHydrated: false,
 });
 
@@ -63,8 +65,19 @@ export const ProfileProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
+  const clearProfile = () => {
+    setProfile(DEFAULT_PROFILE);
+    try {
+      localStorage.removeItem(LOCAL_STORAGE_PROFILE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   return (
-    <ProfileContext.Provider value={{ profile, updateProfile, isHydrated }}>
+    <ProfileContext.Provider
+      value={{ profile, updateProfile, clearProfile, isHydrated }}
+    >
       {children}
     </ProfileContext.Provider>
   );

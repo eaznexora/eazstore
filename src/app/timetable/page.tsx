@@ -306,20 +306,20 @@ function renderAshraCard(
         </div>
 
         {/* 2. Table Column Header Row (h: 36px, bg: #E6DECC) */}
-        <div className="h-[36px] bg-[#E6DECC] flex items-center w-full px-[4px]">
-          <span className="w-[58px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+        <div className="h-[36px] bg-[#E6DECC] grid grid-cols-[1.05fr_1.15fr_0.8fr_1.2fr_1.2fr] items-center w-full px-[4px]">
+          <span className="text-center text-[12.5px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
             Ramadan
           </span>
-          <span className="flex-1 min-w-[70px] text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+          <span className="text-center text-[12.5px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
             Date
           </span>
-          <span className="w-[52px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+          <span className="text-center text-[12.5px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
             Day
           </span>
-          <span className="w-[82px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+          <span className="text-center text-[12.5px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
             Sehri
           </span>
-          <span className="w-[82px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+          <span className="text-center text-[12.5px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
             Iftar
           </span>
         </div>
@@ -331,37 +331,37 @@ function renderAshraCard(
             return (
               <div
                 key={row.ramadan}
-                className={`h-[36px] flex items-center w-full px-[4px] transition-colors ${
+                className={`h-[36px] grid grid-cols-[1.05fr_1.15fr_0.8fr_1.2fr_1.2fr] items-center w-full px-[4px] transition-colors ${
                   isOdd ? "bg-[#FFFFFF]" : "bg-[#E6DECC]"
                 }`}
               >
                 {/* Ramadan Number */}
-                <span className="w-[58px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+                <span className="text-center text-[13px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
                   {row.ramadan}
                 </span>
 
                 {/* Date (whitespace-nowrap ensures '14 Feb' never wraps) */}
-                <span className="flex-1 min-w-[70px] text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+                <span className="text-center text-[13px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
                   {row.date}
                 </span>
 
                 {/* Day */}
-                <span className="w-[52px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none whitespace-nowrap">
+                <span className="text-center text-[13px] sm:text-[15px] font-normal text-[#000000] leading-none whitespace-nowrap">
                   {row.day}
                 </span>
 
                 {/* Sehri Time */}
-                <div className="w-[82px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none flex items-center justify-center whitespace-nowrap">
+                <div className="text-center text-[13px] sm:text-[15px] font-normal text-[#000000] leading-none flex items-center justify-center whitespace-nowrap">
                   <span>{row.sehriTime}</span>
-                  <span className="text-[11px] font-medium text-black/90 ml-[2px]">
+                  <span className="text-[10px] sm:text-[11px] font-medium text-black/90 ml-[2px]">
                     {row.sehriPeriod}
                   </span>
                 </div>
 
                 {/* Iftar Time */}
-                <div className="w-[82px] shrink-0 text-center text-[15px] sm:text-[16px] font-normal text-[#000000] leading-none flex items-center justify-center whitespace-nowrap">
+                <div className="text-center text-[13px] sm:text-[15px] font-normal text-[#000000] leading-none flex items-center justify-center whitespace-nowrap">
                   <span>{row.iftarTime}</span>
-                  <span className="text-[11px] font-medium text-black/90 ml-[2px]">
+                  <span className="text-[10px] sm:text-[11px] font-medium text-black/90 ml-[2px]">
                     {row.iftarPeriod}
                   </span>
                 </div>

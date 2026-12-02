@@ -154,7 +154,7 @@ export default function OrderSummaryPage() {
           items.map((item) => (
             <div
               key={item.id}
-              className="w-full max-w-[399px] h-[146px] p-[10px] rounded-[25px] flex flex-row items-center gap-[12px] box-border relative"
+              className="w-full max-w-[399px] h-auto min-h-[124px] sm:h-[146px] p-[10px] rounded-[25px] flex flex-row items-center gap-[10px] sm:gap-[12px] box-border relative"
               style={{
                 background:
                   "linear-gradient(180deg, rgba(255, 255, 255, 0.48) 29.33%, rgba(255, 255, 255, 0.72) 100%)",
@@ -164,10 +164,10 @@ export default function OrderSummaryPage() {
                 WebkitBackdropFilter: "blur(9.35px)",
               }}
             >
-              {/* Left Dish Square Image (126px × 125px rounded-[20px]) */}
+              {/* Left Dish Square Image */}
               <div
                 onClick={() => router.push(`/dish/${item.dishId}`)}
-                className="w-[126px] h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                className="w-[96px] h-[96px] sm:w-[126px] sm:h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -180,35 +180,35 @@ export default function OrderSummaryPage() {
                 />
               </div>
 
-              {/* Right Content Stack (h-[125px]) */}
-              <div className="flex-1 h-[125px] flex flex-col justify-between py-[2px] min-w-0">
+              {/* Right Content Stack */}
+              <div className="flex-1 min-h-[96px] sm:h-[125px] flex flex-col justify-between py-[2px] min-w-0 gap-[4px]">
                 {/* Top Dish Title */}
                 <h2
                   onClick={() => router.push(`/dish/${item.dishId}`)}
-                  className="text-[18px] font-medium leading-[22px] text-[#021B17] truncate w-full cursor-pointer hover:underline"
+                  className="text-[16px] sm:text-[18px] font-medium leading-[20px] sm:leading-[22px] text-[#021B17] truncate w-full cursor-pointer hover:underline"
                 >
                   {item.title}
                 </h2>
 
                 {/* Middle Serving Pill & Unit Price Row */}
-                <div className="flex flex-row items-center gap-[8px]">
-                  {/* Mint Serving Badge (79px × 19px) */}
-                  <div className="w-[79px] h-[19px] rounded-[20px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                    <span className="text-[12px] italic text-[#0F493F] font-normal leading-none">
+                <div className="flex flex-row items-center gap-[6px] sm:gap-[8px] flex-wrap">
+                  {/* Mint Serving Badge */}
+                  <div className="px-[8px] h-[19px] rounded-[20px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
+                    <span className="text-[11px] sm:text-[12px] italic text-[#0F493F] font-normal leading-none whitespace-nowrap">
                       {item.serves}
                     </span>
                   </div>
 
                   {/* Unit Price */}
-                  <span className="text-[14px] font-normal text-[#021B17] leading-none">
+                  <span className="text-[13px] sm:text-[14px] font-normal text-[#021B17] leading-none whitespace-nowrap">
                     {item.price} AED
                   </span>
                 </div>
 
                 {/* Bottom Row: iOS Stepper (left) + Line Item Total (right) */}
-                <div className="flex flex-row justify-between items-center w-full">
+                <div className="flex flex-row justify-between items-center w-full gap-2">
                   {/* iOS Stepper Capsule */}
-                  <div className="w-[115px] sm:w-[130px] h-[32px] rounded-[100px] bg-[rgba(118,118,128,0.12)] flex items-center justify-between px-[10px]">
+                  <div className="w-[100px] sm:w-[130px] h-[32px] rounded-[100px] bg-[rgba(118,118,128,0.12)] flex items-center justify-between px-[8px] sm:px-[10px] shrink-0">
                     {/* Minus Button */}
                     <button
                       type="button"
@@ -220,7 +220,7 @@ export default function OrderSummaryPage() {
                     </button>
 
                     {/* Quantity Number */}
-                    <span className="text-[15px] font-medium text-[#021B17] leading-none select-none">
+                    <span className="text-[14px] sm:text-[15px] font-medium text-[#021B17] leading-none select-none">
                       {item.quantity}
                     </span>
 
@@ -236,11 +236,11 @@ export default function OrderSummaryPage() {
                   </div>
 
                   {/* Line Item Total (e.g. "24 AED") */}
-                  <div className="flex items-baseline">
-                    <span className="text-[24px] sm:text-[27.3px] font-semibold text-[#021B17] leading-none tracking-tight">
+                  <div className="flex items-baseline shrink-0">
+                    <span className="text-[20px] sm:text-[27.3px] font-semibold text-[#021B17] leading-none tracking-tight">
                       {item.itemTotal}
                     </span>
-                    <span className="text-[16px] font-normal text-[#021B17] leading-none ml-[4px]">
+                    <span className="text-[13px] sm:text-[16px] font-normal text-[#021B17] leading-none ml-[3px] sm:ml-[4px]">
                       AED
                     </span>
                   </div>
@@ -299,8 +299,10 @@ export default function OrderSummaryPage() {
       <button
         type="button"
         onClick={handleProceedToOrder}
-        className={`fixed left-1/2 -translate-x-1/2 z-40 w-[363px] h-[45px] rounded-[54px] flex items-center justify-center cursor-pointer transition-all duration-[350ms] ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
-          isNavVisible ? "bottom-[101px]" : "bottom-[20px]"
+        className={`fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] sm:w-[calc(100%-40px)] max-w-[390px] h-[45px] rounded-[54px] flex items-center justify-center cursor-pointer transition-all duration-[350ms] ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
+          isNavVisible
+            ? "bottom-[calc(101px+env(safe-area-inset-bottom,0px))]"
+            : "bottom-[calc(20px+env(safe-area-inset-bottom,0px))]"
         }`}
         style={{
           background: "linear-gradient(180deg, #1BB29E 0%, #016766 100%)",

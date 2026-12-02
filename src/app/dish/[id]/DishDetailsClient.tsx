@@ -279,14 +279,14 @@ export default function DishDetailsClient() {
             <h2 className="text-[16px] font-semibold text-[#021B17] px-[2px]">
               Recommended Add-ons
             </h2>
-            <div className="grid grid-cols-2 gap-[10px]">
+            <div className="grid grid-cols-2 gap-[8px] sm:gap-[10px]">
               {dish.addons.map((addon) => {
                 const isSelected = selectedAddons.includes(addon.id);
                 return (
                   <div
                     key={addon.id}
                     onClick={() => handleToggleAddon(addon.id)}
-                    className={`p-[10px] rounded-[20px] flex flex-row items-center gap-[10px] cursor-pointer transition-all active:scale-95 ${
+                    className={`p-[8px] sm:p-[10px] rounded-[20px] flex flex-row items-center gap-[6px] sm:gap-[10px] cursor-pointer transition-all active:scale-95 min-w-0 ${
                       isSelected ? "ring-2 ring-[#165F52]" : ""
                     }`}
                     style={{
@@ -299,7 +299,7 @@ export default function DishDetailsClient() {
                       WebkitBackdropFilter: "blur(9.35px)",
                     }}
                   >
-                    <div className="w-[66px] h-[68px] rounded-[10px] overflow-hidden bg-black/5 shrink-0">
+                    <div className="w-[50px] h-[54px] sm:w-[66px] sm:h-[68px] rounded-[10px] overflow-hidden bg-black/5 shrink-0">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={assetPath(addon.image)}
@@ -311,23 +311,23 @@ export default function DishDetailsClient() {
                       />
                     </div>
 
-                    <div className="flex-1 min-h-[68px] flex flex-col justify-between items-start py-0.5 min-w-0">
-                      <span className="text-[13.5px] font-medium leading-[16px] text-[#021B17] line-clamp-2 break-words w-full">
+                    <div className="flex-1 min-h-[54px] sm:min-h-[68px] flex flex-col justify-between items-start py-0.5 min-w-0">
+                      <span className="text-[12px] sm:text-[13.5px] font-medium leading-[15px] sm:leading-[16px] text-[#021B17] line-clamp-2 break-words w-full">
                         {addon.name}
                       </span>
 
-                      <div className="w-full flex flex-row justify-between items-center mt-1">
-                        <div className="flex items-baseline gap-[2px]">
-                          <span className="text-[15px] font-semibold text-[#021B17] leading-none">
+                      <div className="w-full flex flex-row justify-between items-center mt-1 gap-1">
+                        <div className="flex items-baseline gap-[2px] shrink-0">
+                          <span className="text-[13px] sm:text-[15px] font-semibold text-[#021B17] leading-none">
                             +{addon.price}
                           </span>
-                          <span className="text-[10px] font-normal text-[#021B17] leading-none">
+                          <span className="text-[9px] sm:text-[10px] font-normal text-[#021B17] leading-none">
                             AED
                           </span>
                         </div>
 
                         <div
-                          className="w-[32px] h-[32px] rounded-[32px] flex items-center justify-center transition-all shrink-0"
+                          className="w-[26px] h-[26px] sm:w-[32px] sm:h-[32px] rounded-full flex items-center justify-center transition-all shrink-0"
                           style={
                             isSelected
                               ? {
@@ -358,11 +358,11 @@ export default function DishDetailsClient() {
       </section>
 
       {/* 5. STICKY BOTTOM ACTION BAR */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[430px] z-30 px-[16px] py-[14px] bg-white/85 backdrop-blur-md border-t border-black/5 flex items-center gap-[10px]">
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[430px] z-30 px-[16px] pt-[14px] pb-[calc(14px+env(safe-area-inset-bottom,0px))] bg-white/85 backdrop-blur-md border-t border-black/5 flex items-center gap-[10px]">
         <button
           type="button"
           onClick={handleAddToOrder}
-          className="flex-1 h-[46px] rounded-[89px] bg-[#CCD9D3] hover:bg-[#bccac3] text-[#32433B] text-[15px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+          className="flex-1 h-[46px] px-2 rounded-[89px] bg-[#CCD9D3] hover:bg-[#bccac3] text-[#32433B] text-[13.5px] sm:text-[15px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
         >
           Add ({totalItemsCount}) · {grandTotal} AED
         </button>
@@ -370,7 +370,7 @@ export default function DishDetailsClient() {
         <button
           type="button"
           onClick={() => setIsDeliveryOpen(true)}
-          className="flex-1 h-[46px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] text-[#FFFFFF] text-[15px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform shadow-md"
+          className="flex-1 h-[46px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] text-[#FFFFFF] text-[14px] sm:text-[15px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform shadow-md whitespace-nowrap"
         >
           Order Now
         </button>
@@ -383,9 +383,13 @@ export default function DishDetailsClient() {
           id: dish.id,
           title: dish.title,
           desc: dish.desc,
-          price: `${dish.price} ${dish.currency}`,
+          price: `${grandTotal} ${dish.currency}`,
           serves: dish.serves,
           image: assetPath(dish.image),
+          quantity,
+          selectedAddons: dish.addons
+            .filter((a) => selectedAddons.includes(a.id))
+            .map((a) => ({ id: a.id, name: a.name, price: a.price })),
         }}
       />
     </div>

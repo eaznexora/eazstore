@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { RESTAURANT_INFO } from "@/data/ramadanData";
 import { useOrder } from "@/context/OrderContext";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { X, MapPin, Phone, MessageCircle, Clock, ShoppingBag } from "lucide-react";
 
 export type NavTab = "home" | "menu" | "cart" | "orders" | "account" | "timetable" | "dua";
@@ -27,6 +28,8 @@ export const FloatingBottomNav: React.FC<FloatingBottomNavProps> = ({
   const [showCartModal, setShowCartModal] = useState<boolean>(false);
   const [isNavVisible, setIsNavVisible] = useState<boolean>(true);
   const lastScrollY = useRef<number>(0);
+
+  useBodyScrollLock(showAccountModal || showCartModal);
 
   // Lightweight rAF scroll-down hide & scroll-up reveal
   useEffect(() => {
@@ -175,7 +178,7 @@ export const FloatingBottomNav: React.FC<FloatingBottomNavProps> = ({
       {/* ========================================================= */}
       <nav
         aria-label="Bottom Navigation Dock"
-        className={`fixed bottom-[12px] left-1/2 -translate-x-1/2 z-40 w-[363px] h-[75px] select-none ${
+        className={`fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] sm:w-[calc(100%-40px)] max-w-[390px] h-[75px] select-none ${
           isNavVisible
             ? "translate-y-0 opacity-100 pointer-events-auto transition-all duration-[350ms] ease-[cubic-bezier(0.34,1.45,0.64,1)]"
             : "translate-y-[120%] opacity-0 pointer-events-none transition-all duration-300 ease-out"
@@ -183,7 +186,7 @@ export const FloatingBottomNav: React.FC<FloatingBottomNavProps> = ({
       >
         {/* Outer Capsule Container (Exact Figma Rectangle 34 CSS) */}
         <div
-          className="relative w-[363px] h-[75px] rounded-[25px] px-[10px] py-[12px] flex flex-row justify-between items-center isolate overflow-hidden"
+          className="relative w-full h-[75px] rounded-[25px] px-[10px] py-[12px] flex flex-row justify-between items-center isolate overflow-hidden"
           style={{
             background: "rgba(245, 245, 245, 0.22)",
             border: "1px solid #DDDADA",

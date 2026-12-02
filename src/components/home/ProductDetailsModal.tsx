@@ -3,6 +3,13 @@
 import React, { useState, useEffect } from "react";
 import { Check } from "lucide-react";
 import { assetPath } from "@/utils/assetPath";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+
+export interface ProductDetailsAddon {
+  id: string;
+  name: string;
+  price: number;
+}
 
 export interface ProductDetailsItem {
   id: string;
@@ -12,6 +19,8 @@ export interface ProductDetailsItem {
   serves: string;
   image: string;
   includedItems?: string[];
+  quantity?: number;
+  selectedAddons?: ProductDetailsAddon[];
 }
 
 interface ProductDetailsModalProps {
@@ -126,6 +135,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   const [shouldRender, setShouldRender] = useState<boolean>(isOpen);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  useBodyScrollLock(shouldRender);
+
   useEffect(() => {
     if (isOpen) {
       setShouldRender(true);
@@ -189,17 +200,17 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] flex items-center justify-center p-[16px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] flex items-center justify-center p-[16px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 2. Modal Container (w-full max-w-[398px] min-h-[544px] py-[10px] rounded-[34px] flex flex-col items-center relative isolate) */}
+        {/* 2. Modal Container (w-full max-w-[398px] max-h-[90vh] py-[10px] rounded-[34px] flex flex-col items-center relative isolate) */}
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Product Details"
           onClick={(e) => e.stopPropagation()}
-          className={`pointer-events-auto w-full max-w-[398px] min-h-[544px] py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-product-details-glass ${
+          className={`pointer-events-auto w-full max-w-[398px] max-h-[90vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-product-details-glass ${
             isClosing ? "dua-modal-close" : "dua-modal-open"
           }`}
           style={{
@@ -290,15 +301,15 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
 
           {/* Product Hero Split Row (w-full px-[16px] flex flex-row items-start gap-[10px]) */}
           <div className="w-full px-[16px] flex flex-row items-start gap-[10px]">
-            {/* Left Product Image (w-[165px] h-[164px] rounded-[20px] object-cover shrink-0) */}
+            {/* Left Product Image (responsive square-ish rounded-[20px] object-cover shrink-0) */}
             <img
               src={assetPath(currentProduct.image)}
               alt={currentProduct.title}
-              className="w-[165px] h-[164px] rounded-[20px] object-cover shrink-0"
+              className="w-[128px] h-[128px] sm:w-[165px] sm:h-[164px] rounded-[20px] object-cover shrink-0"
             />
 
-            {/* Right Product Info Stack (flex-1 py-[10px] px-[5px] flex flex-col items-start gap-[7px]) */}
-            <div className="flex-1 py-[6px] px-[5px] flex flex-col items-start gap-[7px]">
+            {/* Right Product Info Stack (flex-1 py-[6px] px-[5px] flex flex-col items-start gap-[7px] min-w-0) */}
+            <div className="flex-1 min-w-0 py-[4px] sm:py-[6px] px-[2px] sm:px-[5px] flex flex-col items-start gap-[7px]">
               {/* Product Title (18px, font-medium, leading-[22px], #021B17) */}
               <h3 className="text-[18px] font-medium leading-[22px] text-[#021B17]">
                 {currentProduct.title}
@@ -357,7 +368,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                       />
                     </svg>
                   </div>
-                  <span className="text-[14px] italic font-normal leading-[18px] text-[rgba(0,0,0,0.63)] whitespace-nowrap">
+                  <span className="text-[12.5px] sm:text-[14px] italic font-normal leading-[16px] text-[rgba(0,0,0,0.63)] truncate">
                     {item}
                   </span>
                 </div>

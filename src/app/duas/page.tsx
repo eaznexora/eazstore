@@ -408,7 +408,7 @@ export default function DuasPage() {
           {/* A. Featured "Dua of the day" Card */}
           <section
             aria-label="Dua of the day"
-            className="w-full h-[397px] p-[10px] rounded-[30px] bg-[#FFFFFF] border border-[#FFFFFF] flex flex-col justify-between items-center shadow-xs min-w-0"
+            className="w-full min-h-[360px] h-auto p-[10px] rounded-[30px] bg-[#FFFFFF] border border-[#FFFFFF] flex flex-col justify-between items-center shadow-xs min-w-0"
           >
             {/* Top Row (h: 30px) */}
             <div className="w-full h-[30px] flex justify-between items-center">
@@ -537,7 +537,7 @@ export default function DuasPage() {
               </button>
               <button
                 onClick={handleShareStatus}
-                className="flex-1 h-[39px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[16px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="flex-1 h-[39px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[14px] sm:text-[16px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
               >
                 Share to Status
               </button>
@@ -547,12 +547,12 @@ export default function DuasPage() {
           {/* B. 2-Column Ramadan Fasting Quick Cards */}
           <section
             aria-label="Ramadan Fasting Duas"
-            className="grid grid-cols-2 gap-[16px] w-full min-w-0"
+            className="grid grid-cols-2 gap-[10px] sm:gap-[16px] w-full min-w-0"
           >
             {/* Card 1: Iftar Dua */}
-            <div className="h-[137px] p-[16px] rounded-[25px] bg-[#FFFFFF] flex flex-col justify-between items-start gap-[8px] shadow-xs min-w-0">
+            <div className="min-h-[137px] h-auto p-[12px] sm:p-[16px] rounded-[25px] bg-[#FFFFFF] flex flex-col justify-between items-start gap-[8px] shadow-xs min-w-0">
               <div className="flex flex-col gap-[4px] w-full min-w-0">
-                <h3 className="text-[16px] font-medium leading-[19px] text-[#021B17] break-words">
+                <h3 className="text-[14.5px] sm:text-[16px] font-medium leading-[18px] sm:leading-[19px] text-[#021B17] break-words">
                   Dua at the Time of Iftar
                 </h3>
                 <p className="text-[10px] leading-[12px] text-[rgba(0,0,0,0.63)] line-clamp-2">
@@ -563,16 +563,16 @@ export default function DuasPage() {
                 onClick={() =>
                   openDuaModal(IFTAR_DUA, "Dua at the Time of Iftar")
                 }
-                className="w-full h-[27px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[14px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="w-full h-[27px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[13px] sm:text-[14px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
                 Read
               </button>
             </div>
 
             {/* Card 2: Sehri Dua */}
-            <div className="h-[137px] p-[16px] rounded-[25px] bg-[#FFFFFF] flex flex-col justify-between items-start gap-[8px] shadow-xs min-w-0">
+            <div className="min-h-[137px] h-auto p-[12px] sm:p-[16px] rounded-[25px] bg-[#FFFFFF] flex flex-col justify-between items-start gap-[8px] shadow-xs min-w-0">
               <div className="flex flex-col gap-[4px] w-full min-w-0">
-                <h3 className="text-[16px] font-medium leading-[19px] text-[#021B17] break-words">
+                <h3 className="text-[14.5px] sm:text-[16px] font-medium leading-[18px] sm:leading-[19px] text-[#021B17] break-words">
                   Dua for Sehri (Fasting)
                 </h3>
                 <p className="text-[10px] leading-[12px] text-[rgba(0,0,0,0.63)] line-clamp-2">
@@ -583,7 +583,7 @@ export default function DuasPage() {
                 onClick={() =>
                   openDuaModal(SEHRI_DUA, "Dua for Sehri (Fasting)")
                 }
-                className="w-full h-[27px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[14px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                className="w-full h-[27px] rounded-[20px] bg-gradient-to-b from-[#32433B] to-[#2D483B] shadow-[inset_0px_4px_4px_#63766D] text-[#FFFFFF] text-[13px] sm:text-[14px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
                 Read
               </button>

@@ -209,13 +209,13 @@ export default function MealTimingClient() {
       {/* ========================================================= */}
       {/* 3. SECTION HEADER & GRID/ROWS SPRING TOGGLE               */}
       {/* ========================================================= */}
-      <section className="relative z-10 px-[16px] py-[15px] w-full h-[62px] flex justify-between items-center">
-        <h2 className="text-[21px] font-medium leading-[25px] text-[#000000]">
+      <section className="relative z-10 px-[16px] py-[15px] w-full min-h-[62px] flex justify-between items-center gap-2">
+        <h2 className="text-[18px] sm:text-[21px] font-medium leading-[23px] sm:leading-[25px] text-[#000000]">
           {config.specialHeading}
         </h2>
 
-        {/* Segmented Toggle (w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF]) */}
-        <div className="w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center gap-[4px] shadow-sm relative isolate">
+        {/* Segmented Toggle (w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF]) */}
+        <div className="w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center gap-[4px] shadow-sm relative isolate shrink-0">
           {/* Sliding Spring Pill */}
           <div
             className="absolute top-[2px] bottom-[2px] w-[calc(50%-2px)] rounded-[1000px] bg-[#32433B] shadow-[0px_2px_20px_rgba(0,0,0,0.06)] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
@@ -253,12 +253,12 @@ export default function MealTimingClient() {
       {/* ========================================================= */}
       <main className="relative z-10 px-[16px] w-full flex flex-col gap-[12px]">
         {viewMode === "rows" ? (
-          /* Horizontal Row Cards (image_a5e9a2.jpg — 187px height) */
+          /* Horizontal Row Cards */
           <div className="flex flex-col gap-[12px] w-full">
             {dishes.map((dish, idx) => (
               <div
                 key={`row-${dish.id}-${idx}`}
-                className="ios-card-morph w-full h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
+                className="ios-card-morph w-full h-auto min-h-[164px] sm:h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
                 style={{
                   animationDelay: `${idx * 40}ms`,
                   background:
@@ -270,12 +270,12 @@ export default function MealTimingClient() {
                   WebkitBackdropFilter: "blur(9.35px)",
                 }}
               >
-                {/* Top Content Row (h-[125px]) */}
-                <div className="w-full h-[125px] flex flex-row justify-between items-start gap-[10px]">
-                  {/* Left Square Image (126px × 125px rounded-[20px]) */}
+                {/* Top Content Row */}
+                <div className="w-full min-h-[104px] sm:h-[125px] flex flex-row justify-between items-start gap-[10px]">
+                  {/* Left Square Image */}
                   <div
                     onClick={() => router.push(`/dish/${dish.id}`)}
-                    className="w-[126px] h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                    className="w-[104px] h-[104px] sm:w-[126px] sm:h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -288,36 +288,36 @@ export default function MealTimingClient() {
                     />
                   </div>
 
-                  {/* Right Info Stack (h-[125px] py-[6px]) */}
-                  <div className="flex-1 h-[125px] py-[6px] flex flex-col justify-between items-start min-w-0">
+                  {/* Right Info Stack */}
+                  <div className="flex-1 min-h-[104px] sm:h-[125px] py-[2px] sm:py-[6px] flex flex-col justify-between items-start min-w-0 gap-[4px]">
                     {/* Dish Title */}
                     <h3
                       onClick={() => router.push(`/dish/${dish.id}`)}
-                      className="text-[18px] font-medium leading-[22px] text-[#021B17] truncate w-full cursor-pointer"
+                      className="text-[16px] sm:text-[18px] font-medium leading-[20px] sm:leading-[22px] text-[#021B17] truncate w-full cursor-pointer"
                     >
                       {dish.title}
                     </h3>
 
                     {/* Servings Badge + Price */}
-                    <div className="w-full flex flex-row justify-between items-center">
-                      <div className="px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                        <span className="text-[12px] italic text-[#0F493F] leading-none">
+                    <div className="w-full flex flex-row justify-between items-center gap-[6px]">
+                      <div className="px-[7px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                        <span className="text-[11px] sm:text-[12px] italic text-[#0F493F] leading-none whitespace-nowrap truncate">
                           {dish.serves}
                         </span>
                       </div>
 
-                      <div className="flex items-baseline gap-[2px]">
-                        <span className="text-[20px] font-semibold leading-[24px] text-[#021B17]">
+                      <div className="flex items-baseline gap-[2px] shrink-0">
+                        <span className="text-[17px] sm:text-[20px] font-semibold leading-[22px] text-[#021B17]">
                           {dish.price}
                         </span>
-                        <span className="text-[12px] font-medium text-[#021B17]">
+                        <span className="text-[11px] sm:text-[12px] font-medium text-[#021B17]">
                           {dish.currency}
                         </span>
                       </div>
                     </div>
 
                     {/* Italic Description */}
-                    <p className="text-[12px] italic leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
+                    <p className="text-[11.5px] sm:text-[12px] italic leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
                       {dish.desc}
                     </p>
                   </div>
@@ -332,11 +332,12 @@ export default function MealTimingClient() {
                     serves={dish.serves}
                     image={dish.image}
                     variant="row"
+                    textSizeClass="text-[14px] sm:text-[16px]"
                   />
                   <button
                     type="button"
                     onClick={() => router.push(`/dish/${dish.id}`)}
-                    className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[#FFFFFF] text-[16px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                    className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[#FFFFFF] text-[14px] sm:text-[16px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                   >
                     Order Now
                   </button>
@@ -350,7 +351,7 @@ export default function MealTimingClient() {
             {dishes.map((dish, idx) => (
               <div
                 key={`grid-${dish.id}-${idx}`}
-                className="ios-card-morph w-full max-w-[195px] h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[10px] box-border"
+                className="ios-card-morph w-full max-w-[195px] h-auto min-h-[340px] sm:min-h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[8px] sm:gap-[10px] box-border"
                 style={{
                   animationDelay: `${idx * 40}ms`,
                   background:
@@ -365,13 +366,13 @@ export default function MealTimingClient() {
                 {/* Image */}
                 <div
                   onClick={() => router.push(`/dish/${dish.id}`)}
-                  className="w-full h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                  className="w-full aspect-square sm:aspect-auto sm:h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={assetPath(dish.image)}
                     alt={dish.title}
-                    className="w-full h-[174px] rounded-[20px] object-cover shrink-0 hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full rounded-[20px] object-cover hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = assetPath("/images/chicken-biryani.jpg");
                     }}
@@ -379,36 +380,36 @@ export default function MealTimingClient() {
                 </div>
 
                 {/* Content & Actions */}
-                <div className="w-full h-[171px] flex flex-col items-start gap-[7px] shrink-0">
+                <div className="w-full flex-1 flex flex-col items-start gap-[6px] sm:gap-[7px] min-w-0">
                   <h3
                     onClick={() => router.push(`/dish/${dish.id}`)}
-                    className="w-full h-[18px] text-[15px] font-medium leading-[18px] text-[#021B17] truncate cursor-pointer"
+                    className="w-full min-h-[34px] text-[14px] sm:text-[15px] font-medium leading-[17px] sm:leading-[18px] text-[#021B17] line-clamp-2 cursor-pointer"
                   >
                     {dish.title}
                   </h3>
 
-                  <div className="w-full h-[22px] flex flex-row justify-between items-center">
-                    <div className="px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                      <span className="text-[12px] italic text-[#0F493F] leading-none">
+                  <div className="w-full min-h-[22px] flex flex-row justify-between items-center gap-[4px]">
+                    <div className="px-[6px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                      <span className="text-[10.5px] sm:text-[11.5px] italic text-[#0F493F] leading-none whitespace-nowrap truncate">
                         {dish.serves}
                       </span>
                     </div>
 
-                    <div className="flex items-baseline gap-[2px]">
-                      <span className="text-[18px] font-semibold text-[#021B17] leading-none">
+                    <div className="flex items-baseline gap-[2px] shrink-0">
+                      <span className="text-[14px] sm:text-[17px] font-semibold text-[#021B17] leading-none">
                         {dish.price}
                       </span>
-                      <span className="text-[11px] font-medium text-[#021B17] leading-none">
+                      <span className="text-[10px] sm:text-[11px] font-medium text-[#021B17] leading-none">
                         {dish.currency}
                       </span>
                     </div>
                   </div>
 
-                  <p className="w-full h-[45px] text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
+                  <p className="w-full min-h-[42px] text-[11.5px] sm:text-[12px] italic font-normal leading-[14px] sm:leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
                     {dish.desc}
                   </p>
 
-                  <div className="w-full flex flex-col gap-[5px] mt-auto">
+                  <div className="w-full flex flex-col gap-[5px] mt-auto pt-[2px]">
                     <AddOrStepperButton
                       dishId={dish.id}
                       title={dish.title}
@@ -416,12 +417,12 @@ export default function MealTimingClient() {
                       serves={dish.serves}
                       image={dish.image}
                       variant="grid"
-                      textSizeClass="text-[15px]"
+                      textSizeClass="text-[14px] sm:text-[15px]"
                     />
                     <button
                       type="button"
                       onClick={() => router.push(`/dish/${dish.id}`)}
-                      className="w-full h-[31px] rounded-[89px] bg-[#32433B] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[#FFFFFF] text-[15px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                      className="w-full h-[31px] rounded-[89px] bg-[#32433B] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[#FFFFFF] text-[14px] sm:text-[15px] font-normal flex items-center justify-center cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                     >
                       Order Now
                     </button>

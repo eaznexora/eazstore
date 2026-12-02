@@ -7,7 +7,7 @@ import { FloatingBottomNav } from "@/components/ui/FloatingBottomNav";
 import { Check, Pencil } from "lucide-react";
 
 export default function ProfilePage() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, updateProfile, clearProfile } = useProfile();
 
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(profile.name);
@@ -15,6 +15,10 @@ export default function ProfilePage() {
   const [editAddress, setEditAddress] = useState(profile.address);
   const [greeting, setGreeting] = useState("Good Evening,");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const hasSavedDetails = Boolean(
+    profile.name.trim() || profile.phone.trim() || profile.address.trim()
+  );
 
   // Sync local form state when profile loads from localStorage
   useEffect(() => {
@@ -35,20 +39,32 @@ export default function ProfilePage() {
     }
   }, []);
 
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 2200);
+  };
+
   const handleToggleEdit = () => {
     if (isEditing) {
-      // Save changes
       updateProfile({
-        name: editName.trim() || "Guest",
+        name: editName.trim(),
         phone: editPhone.trim(),
         address: editAddress.trim(),
       });
       setIsEditing(false);
-      setToastMessage("Profile updated!");
-      setTimeout(() => setToastMessage(null), 2200);
+      showToast("Profile saved");
     } else {
       setIsEditing(true);
     }
+  };
+
+  const handleClearDetails = () => {
+    clearProfile();
+    setEditName("");
+    setEditPhone("");
+    setEditAddress("");
+    setIsEditing(false);
+    showToast("Saved details cleared");
   };
 
   return (
@@ -155,12 +171,16 @@ export default function ProfilePage() {
               type="text"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              placeholder="Enter your name"
-              className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B] bg-[#F4F6F3] px-2.5 py-1 rounded-[10px] outline-none border border-[#1BB29E]/50"
+              placeholder="Enter your full name"
+              className="mt-1 text-[17px] font-medium leading-[22px] text-[#32433B] placeholder:text-[#9CA3AF] placeholder:font-normal bg-[#F4F6F3] px-3 py-1.5 rounded-[12px] outline-none border border-[#1BB29E]/40 focus:border-[#1BB29E] focus:ring-2 focus:ring-[#1BB29E]/20 transition-all"
             />
           ) : (
-            <span className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B]">
-              {profile.name || "Not provided"}
+            <span
+              className={`mt-0.5 text-[18px] font-medium leading-[22px] ${
+                profile.name ? "text-[#32433B]" : "text-[#9CA3AF] font-normal"
+              }`}
+            >
+              {profile.name || "Not added yet"}
             </span>
           )}
         </div>
@@ -178,12 +198,16 @@ export default function ProfilePage() {
               type="tel"
               value={editPhone}
               onChange={(e) => setEditPhone(e.target.value)}
-              placeholder="+971 50 000 0000"
-              className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B] bg-[#F4F6F3] px-2.5 py-1 rounded-[10px] outline-none border border-[#1BB29E]/50"
+              placeholder="+971 5X XXX XXXX"
+              className="mt-1 text-[17px] font-medium leading-[22px] text-[#32433B] placeholder:text-[#9CA3AF] placeholder:font-normal bg-[#F4F6F3] px-3 py-1.5 rounded-[12px] outline-none border border-[#1BB29E]/40 focus:border-[#1BB29E] focus:ring-2 focus:ring-[#1BB29E]/20 transition-all"
             />
           ) : (
-            <span className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B]">
-              {profile.phone || "Not provided"}
+            <span
+              className={`mt-0.5 text-[18px] font-medium leading-[22px] ${
+                profile.phone ? "text-[#32433B]" : "text-[#9CA3AF] font-normal"
+              }`}
+            >
+              {profile.phone || "Not added yet"}
             </span>
           )}
         </div>
@@ -201,16 +225,33 @@ export default function ProfilePage() {
               type="text"
               value={editAddress}
               onChange={(e) => setEditAddress(e.target.value)}
-              placeholder="Enter delivery address"
-              className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B] bg-[#F4F6F3] px-2.5 py-1 rounded-[10px] outline-none border border-[#1BB29E]/50"
+              placeholder="Building, Floor, Room / Street in Barsha Heights"
+              className="mt-1 text-[17px] font-medium leading-[22px] text-[#32433B] placeholder:text-[#9CA3AF] placeholder:font-normal bg-[#F4F6F3] px-3 py-1.5 rounded-[12px] outline-none border border-[#1BB29E]/40 focus:border-[#1BB29E] focus:ring-2 focus:ring-[#1BB29E]/20 transition-all"
             />
           ) : (
-            <span className="mt-0.5 text-[18px] font-medium leading-[22px] text-[#32433B]">
-              {profile.address || "Not provided"}
+            <span
+              className={`mt-0.5 text-[18px] font-medium leading-[22px] ${
+                profile.address ? "text-[#32433B]" : "text-[#9CA3AF] font-normal"
+              }`}
+            >
+              {profile.address || "Not added yet"}
             </span>
           )}
         </div>
       </section>
+
+      {/* Subtle Clear Saved Details Action */}
+      {hasSavedDetails && (
+        <div className="relative z-10 mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={handleClearDetails}
+            className="text-[13.5px] font-medium text-[#6B7280] hover:text-[#DC2626] underline-offset-4 hover:underline px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+          >
+            Clear Saved Details
+          </button>
+        </div>
+      )}
 
       {/* ========================================================= */}
       {/* 5. LIQUID GLASS BOTTOM NAVIGATION DOCK (Tab 4 Active)     */}

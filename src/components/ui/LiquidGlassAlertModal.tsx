@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export interface LiquidGlassAlertProps {
   isOpen: boolean;
@@ -23,12 +24,14 @@ export const LiquidGlassAlertModal: React.FC<LiquidGlassAlertProps> = ({
   onPrimaryAction,
   onClose,
 }) => {
+  useBodyScrollLock(isOpen);
+
   if (!isOpen) return null;
 
   return (
     <div
       onClick={onClose || onSecondaryAction}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/20 backdrop-blur-[2px] p-4 select-none"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/20 backdrop-blur-[2px] p-4 select-none touch-none overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-label={title}

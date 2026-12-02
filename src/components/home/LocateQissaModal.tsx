@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface LocateQissaModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ export const LocateQissaModal: React.FC<LocateQissaModalProps> = ({
   const [shouldRender, setShouldRender] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [imgError, setImgError] = useState<boolean>(false);
+
+  useBodyScrollLock(shouldRender);
 
   useEffect(() => {
     if (isOpen) {
@@ -80,7 +83,7 @@ export const LocateQissaModal: React.FC<LocateQissaModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -91,7 +94,7 @@ export const LocateQissaModal: React.FC<LocateQissaModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Locate Qissa"
-          className={`pointer-events-auto w-full max-w-[398px] py-[12px] px-[16px] rounded-[34px] flex flex-col relative isolate select-none figma-locate-qissa-glass ${
+          className={`pointer-events-auto w-full max-w-[398px] max-h-[90vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar py-[12px] px-[16px] rounded-[34px] flex flex-col relative isolate select-none figma-locate-qissa-glass ${
             isClosing ? "dua-modal-close" : "dua-modal-open"
           }`}
         >

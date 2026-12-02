@@ -5,18 +5,18 @@ import Image from "next/image";
 import { ShoppingBag, Eye, Users, Star, ArrowRight, X, Phone, MapPin } from "lucide-react";
 import { FEATURED_KITS_AND_DISHES, DishItem, RESTAURANT_INFO } from "@/data/ramadanData";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export const FeaturedMenuGrid: React.FC = () => {
   const [selectedDish, setSelectedDish] = useState<DishItem | null>(null);
 
+  useBodyScrollLock(!!selectedDish);
+
   const handleOrder = (dish: DishItem) => {
     const text = encodeURIComponent(
-      `Assalam Alaikum, I would like to order: *${dish.title}* (${dish.price}) from Qissa Restaurant.`
+      `*New Order — Qissa Restaurant & Grill*\n\n• 1x ${dish.title} (${dish.price})\n\n*Total:* ${dish.price} (Free Barsha Heights Delivery)`
     );
-    window.open(
-      `https://wa.me/${RESTAURANT_INFO.whatsapp.replace(/[^0-9]/g, "")}?text=${text}`,
-      "_blank"
-    );
+    window.open(`https://wa.me/971544243690?text=${text}`, "_blank");
   };
 
   const handleViewAllMenu = () => {

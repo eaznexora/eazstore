@@ -249,24 +249,24 @@ export default function HomePage() {
       )}
 
       {/* Main Content Area: Scrolls smoothly over the clean #F4F6F3 background */}
-      <div className="relative z-10 flex flex-col pb-[105px]">
+      <div className="relative z-10 flex flex-col pb-[calc(105px+env(safe-area-inset-bottom,0px))]">
         {/* ========================================================= */}
-        {/* SECTION 1: HERO SECTION (w-full h-[277px] relative)       */}
+        {/* SECTION 1: HERO SECTION (min-h-[277px] relative)          */}
         {/* ========================================================= */}
-        <section className="relative w-full h-[277px] overflow-hidden select-none">
+        <section className="relative w-full min-h-[277px] overflow-hidden select-none flex flex-col justify-start">
           {/* Background Image: /images/hero-bg.png */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetPath("/images/hero-bg.png")}
             alt="Qissa Hero Background"
-            className="w-full h-[277px] object-cover pointer-events-none absolute inset-0"
+            className="w-full h-full object-cover object-center pointer-events-none absolute inset-0"
             onError={(e) => {
               (e.target as HTMLElement).style.display = "none";
             }}
           />
 
-          {/* Top-Right Action Circles (top-[17px] right-[16px] flex items-center gap-[15px]) */}
-          <div className="absolute top-[17px] right-[16px] flex items-center gap-[15px] z-20">
+          {/* Top-Right Action Circles (top-[17px] right-[16px] flex items-center gap-[12px] sm:gap-[15px]) */}
+          <div className="absolute top-[17px] right-[16px] flex items-center gap-[12px] sm:gap-[15px] z-20">
             {/* Share Button (50px × 50px rounded-full) */}
             <button
               onClick={handleShare}
@@ -334,42 +334,42 @@ export default function HomePage() {
             </button>
           </div>
 
-          {/* Left Hero Content Stack (top-[35px] left-[15px] w-[227px] flex flex-col items-start gap-[10px]) */}
-          <div className="absolute top-[35px] left-[15px] w-[227px] flex flex-col items-start gap-[10px] z-20">
-            {/* Brand Logo: /images/qissa-logo.png (w-[161px] h-[64px] object-contain) */}
+          {/* Left Hero Content Stack */}
+          <div className="relative pt-[32px] pb-[20px] pl-[16px] pr-[12px] w-full max-w-[66%] sm:max-w-[245px] flex flex-col items-start gap-[9px] sm:gap-[10px] z-20">
+            {/* Brand Logo: /images/qissa-logo.png (w-[146px] sm:w-[161px] h-[58px] sm:h-[64px] object-contain) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={assetPath("/images/qissa-logo.png")}
               alt="Qissa Restaurant & Grill"
-              className="w-[161px] h-[64px] object-contain object-left"
+              className="w-[146px] sm:w-[161px] h-[58px] sm:h-[64px] object-contain object-left"
               onError={(e) => {
                 // Inline text fallback if logo fails to load
                 (e.target as HTMLElement).style.display = "none";
               }}
             />
 
-            {/* Headline (22px, font-medium, leading-[27px], #FFFFFF) */}
-            <h1 className="text-[22px] font-medium leading-[27px] text-[#FFFFFF] tracking-tight">
+            {/* Headline (20px/22px, font-medium, leading-[25px]/[27px], #FFFFFF) */}
+            <h1 className="text-[20px] sm:text-[22px] font-medium leading-[25px] sm:leading-[27px] text-[#FFFFFF] tracking-tight">
               A Taste Worth Coming Back For.
             </h1>
 
-            {/* Subtext (12px, font-normal, leading-[15px], #FFFFFF) */}
-            <p className="text-[12px] font-normal leading-[15px] text-[#FFFFFF]">
+            {/* Subtext (11.5px/12px, font-normal, leading-[15px], #FFFFFF) */}
+            <p className="text-[11.5px] sm:text-[12px] font-normal leading-[15px] text-[#FFFFFF]">
               Enjoy Indian, Arabic, Indo-Chinese & Continental favourites, freshly prepared for you
             </p>
 
-            {/* Primary CTA Button (w-[227px] h-[30px] rounded-[89px] px-[10px] py-[5px]) */}
+            {/* Primary CTA Button (w-full max-w-[227px] h-[32px] rounded-[89px] px-[12px] py-[5px]) */}
             <a
               href="https://wa.me/971556182340"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-[227px] h-[30px] rounded-[89px] px-[10px] py-[5px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              className="w-full max-w-[227px] h-[32px] rounded-[89px] px-[12px] py-[5px] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               style={{
                 background: "#165F52",
                 boxShadow: "inset 0px 1px 2.1px rgba(255, 255, 255, 0.49)",
               }}
             >
-              <span className="text-[12px] font-normal text-[#FFFFFF] leading-none text-center">
+              <span className="text-[12px] font-normal text-[#FFFFFF] leading-none text-center whitespace-nowrap">
                 Enquire on WhatsApp
               </span>
             </a>
@@ -384,7 +384,7 @@ export default function HomePage() {
             <div
               key={meal.id}
               onClick={() => router.push(`/meals/${meal.id}`)}
-              className="w-full h-[110px] rounded-[20px] py-[10px] px-[15px] flex flex-col justify-between items-start relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform group"
+              className="w-full h-[104px] sm:h-[110px] rounded-[20px] py-[10px] px-[12px] sm:px-[15px] flex flex-col justify-between items-start relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform group"
               style={{
                 background:
                   "linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%)",
@@ -456,15 +456,15 @@ export default function HomePage() {
             </button>
           </div>
 
-          {/* 2-Column Dish Cards (w-full h-[338px] grid grid-cols-2 gap-[20px]) */}
-          <div className="relative z-10 w-full grid grid-cols-2 gap-[20px]">
+          {/* 2-Column Dish Cards (w-full grid grid-cols-2 gap-[10px] sm:gap-[20px]) */}
+          <div className="relative z-10 w-full grid grid-cols-2 gap-[10px] sm:gap-[20px]">
             {/* Card 1 */}
             {(() => {
               const dish = FEATURED_SLIDES[currentSlide].card1;
               return (
                 <div
                   key={dish.id}
-                  className="w-full h-[338px] p-[10px] rounded-[25px] flex flex-col justify-between"
+                  className="w-full h-auto min-h-[300px] sm:min-h-[338px] p-[10px] rounded-[25px] flex flex-col justify-between gap-[8px]"
                   style={{
                     background: "linear-gradient(180deg, #1D4C3D 0%, #205B4A 100%)",
                     border: "0.5px solid rgba(255, 255, 255, 0.48)",
@@ -475,7 +475,7 @@ export default function HomePage() {
                   }}
                 >
                   {/* Square Dish Image */}
-                  <div className="w-full h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
+                  <div className="w-full aspect-square sm:aspect-auto sm:h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetPath(dish.image)}
@@ -491,10 +491,10 @@ export default function HomePage() {
                   {/* Text & Actions Stack */}
                   <div className="flex flex-col gap-[7px] w-full pt-[2px]">
                     <div>
-                      <h3 className="text-[15px] font-medium leading-[18px] text-[#FFFFFF] truncate">
+                      <h3 className="text-[14px] sm:text-[15px] font-medium leading-[18px] text-[#FFFFFF] line-clamp-1">
                         {dish.title}
                       </h3>
-                      <p className="text-[12px] italic font-normal leading-[15px] text-[#FFFFFF] mt-[1px] line-clamp-2 h-[30px]">
+                      <p className="text-[11.5px] sm:text-[12px] italic font-normal leading-[15px] text-[#FFFFFF] mt-[1px] line-clamp-2 min-h-[30px]">
                         {dish.desc}
                       </p>
                     </div>
@@ -502,7 +502,7 @@ export default function HomePage() {
                     {/* Gold "Order" Pill */}
                     <button
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-full h-[36px] rounded-[89px] bg-[#F0DAA6] hover:bg-[#fae7ba] active:scale-95 transition-all text-[#094339] text-[18px] font-medium flex items-center justify-center cursor-pointer"
+                      className="w-full h-[36px] rounded-[89px] bg-[#F0DAA6] hover:bg-[#fae7ba] active:scale-95 transition-all text-[#094339] text-[15px] sm:text-[18px] font-medium flex items-center justify-center cursor-pointer"
                       style={{
                         boxShadow: "inset 0px 3px 5.5px #FDF4DD",
                       }}
@@ -513,7 +513,7 @@ export default function HomePage() {
                     {/* Translucent "View" Pill */}
                     <button
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-full h-[33px] rounded-[49px] bg-[rgba(9,67,57,0.34)] hover:bg-[rgba(9,67,57,0.5)] active:scale-95 transition-all border border-[rgba(255,255,255,0.31)] text-[#FFFFFF] text-[18px] font-medium flex items-center justify-center cursor-pointer"
+                      className="w-full h-[33px] rounded-[49px] bg-[rgba(9,67,57,0.34)] hover:bg-[rgba(9,67,57,0.5)] active:scale-95 transition-all border border-[rgba(255,255,255,0.31)] text-[#FFFFFF] text-[15px] sm:text-[18px] font-medium flex items-center justify-center cursor-pointer"
                     >
                       View
                     </button>
@@ -528,7 +528,7 @@ export default function HomePage() {
               return (
                 <div
                   key={dish.id}
-                  className="w-full h-[338px] p-[10px] rounded-[25px] flex flex-col justify-between"
+                  className="w-full h-auto min-h-[300px] sm:min-h-[338px] p-[10px] rounded-[25px] flex flex-col justify-between gap-[8px]"
                   style={{
                     background: "linear-gradient(180deg, #1D4C3D 0%, #205B4A 100%)",
                     border: "0.5px solid rgba(255, 255, 255, 0.48)",
@@ -539,7 +539,7 @@ export default function HomePage() {
                   }}
                 >
                   {/* Square Dish Image */}
-                  <div className="w-full h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
+                  <div className="w-full aspect-square sm:aspect-auto sm:h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetPath(dish.image)}
@@ -555,10 +555,10 @@ export default function HomePage() {
                   {/* Text & Actions Stack */}
                   <div className="flex flex-col gap-[7px] w-full pt-[2px]">
                     <div>
-                      <h3 className="text-[15px] font-medium leading-[18px] text-[#FFFFFF] truncate">
+                      <h3 className="text-[14px] sm:text-[15px] font-medium leading-[18px] text-[#FFFFFF] line-clamp-1">
                         {dish.title}
                       </h3>
-                      <p className="text-[12px] font-normal leading-[15px] text-[#FFFFFF] mt-[1px] line-clamp-2 h-[30px]">
+                      <p className="text-[11.5px] sm:text-[12px] font-normal leading-[15px] text-[#FFFFFF] mt-[1px] line-clamp-2 min-h-[30px]">
                         {dish.desc}
                       </p>
                     </div>
@@ -566,7 +566,7 @@ export default function HomePage() {
                     {/* Gold "Order" Pill */}
                     <button
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-full h-[36px] rounded-[89px] bg-[#F0DAA6] hover:bg-[#fae7ba] active:scale-95 transition-all text-[#094339] text-[18px] font-medium flex items-center justify-center cursor-pointer"
+                      className="w-full h-[36px] rounded-[89px] bg-[#F0DAA6] hover:bg-[#fae7ba] active:scale-95 transition-all text-[#094339] text-[15px] sm:text-[18px] font-medium flex items-center justify-center cursor-pointer"
                       style={{
                         boxShadow: "inset 0px 3px 5.5px #FDF4DD",
                       }}
@@ -577,7 +577,7 @@ export default function HomePage() {
                     {/* Translucent "View" Pill */}
                     <button
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-full h-[33px] rounded-[49px] bg-[rgba(9,67,57,0.34)] hover:bg-[rgba(9,67,57,0.5)] active:scale-95 transition-all border border-[rgba(255,255,255,0.31)] text-[#FFFFFF] text-[18px] font-medium flex items-center justify-center cursor-pointer"
+                      className="w-full h-[33px] rounded-[49px] bg-[rgba(9,67,57,0.34)] hover:bg-[rgba(9,67,57,0.5)] active:scale-95 transition-all border border-[rgba(255,255,255,0.31)] text-[#FFFFFF] text-[15px] sm:text-[18px] font-medium flex items-center justify-center cursor-pointer"
                     >
                       View
                     </button>
@@ -697,15 +697,15 @@ export default function HomePage() {
             </div>
           </a>
 
-          {/* 2. "Suggestions for you" Header & Grid/Rows Toggle (py-[15px] w-full h-[62px]) */}
-          <div className="py-[15px] w-full h-[62px] flex justify-between items-center">
-            {/* Left Heading: 21px, font-medium, leading-[25px], #000000 */}
-            <h2 className="text-[21px] font-medium leading-[25px] text-[#000000]">
+          {/* 2. "Suggestions for you" Header & Grid/Rows Toggle (py-[15px] w-full min-h-[62px]) */}
+          <div className="py-[15px] w-full min-h-[62px] flex justify-between items-center gap-2">
+            {/* Left Heading: 18.5px/21px, font-medium, leading-[24px], #000000 */}
+            <h2 className="text-[18.5px] sm:text-[21px] font-medium leading-[24px] text-[#000000]">
               Suggestions for you
             </h2>
 
-            {/* Right Segmented Toggle (w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate) */}
-            <div className="w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate">
+            {/* Right Segmented Toggle (w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate shrink-0) */}
+            <div className="w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate shrink-0">
               {/* Sliding Pill Indicator with spring transition */}
               <div
                 className="absolute top-[2px] bottom-[2px] w-[calc(50%-2px)] rounded-[1000px] bg-[#32433B] shadow-[0px_2px_20px_rgba(0,0,0,0.06)] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
@@ -747,7 +747,7 @@ export default function HomePage() {
               {SUGGESTIONS_PRODUCTS.map((dish, idx) => (
                 <div
                   key={`grid-${dish.id}-${idx}`}
-                  className="ios-card-morph w-full max-w-[195px] h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[10px] box-border"
+                  className="ios-card-morph w-full max-w-[195px] h-auto min-h-[340px] sm:min-h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[8px] sm:gap-[10px] box-border"
                   style={{
                     animationDelay: `${idx * 40}ms`,
                     background:
@@ -759,16 +759,16 @@ export default function HomePage() {
                     WebkitBackdropFilter: "blur(9.35px)",
                   }}
                 >
-                  {/* 1. Product Image (w-full h-[174px] rounded-[20px] object-cover shrink-0) */}
+                  {/* 1. Product Image (aspect-square sm:h-[174px] rounded-[20px] object-cover shrink-0) */}
                   <div
                     onClick={() => handleOpenDetails(dish)}
-                    className="w-full h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                    className="w-full aspect-square sm:aspect-auto sm:h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetPath(dish.image)}
                       alt={dish.title}
-                      className="w-full h-[174px] rounded-[20px] object-cover shrink-0 hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full rounded-[20px] object-cover hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src =
                           "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=600&auto=format&fit=crop";
@@ -776,38 +776,38 @@ export default function HomePage() {
                     />
                   </div>
 
-                  {/* 2. Content & Action Stack (w-full h-[171px] flex flex-col items-start gap-[7px] shrink-0) */}
-                  <div className="w-full h-[171px] flex flex-col items-start gap-[7px] shrink-0">
-                    {/* Dish Title (w-full h-[18px] text-[15px] font-medium leading-[18px] text-[#021B17] truncate) */}
+                  {/* 2. Content & Action Stack */}
+                  <div className="w-full flex-1 flex flex-col items-start gap-[6px] sm:gap-[7px] min-w-0">
+                    {/* Dish Title */}
                     <h3
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-full h-[18px] text-[15px] font-medium leading-[18px] text-[#021B17] truncate cursor-pointer hover:underline"
+                      className="w-full min-h-[34px] text-[14px] sm:text-[15px] font-medium leading-[17px] sm:leading-[18px] text-[#021B17] line-clamp-2 cursor-pointer hover:underline"
                     >
                       {dish.title}
                     </h3>
 
-                    {/* Serving Pill & Price Row (w-full h-[22px] flex flex-row justify-between items-center) */}
-                    <div className="w-full h-[22px] flex flex-row justify-between items-center">
-                      {/* Left Serving Badge (w-[92px] h-[19px] py-[2px] px-[5px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0) */}
-                      <div className="w-[92px] h-[19px] py-[2px] px-[5px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                        <span className="text-[12px] italic font-normal leading-[15px] text-[#0F493F] whitespace-nowrap">
+                    {/* Serving Pill & Price Row */}
+                    <div className="w-full min-h-[22px] flex flex-row justify-between items-center gap-[4px]">
+                      {/* Left Serving Badge */}
+                      <div className="px-[6px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                        <span className="text-[10.5px] sm:text-[11.5px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap truncate">
                           {dish.serves}
                         </span>
                       </div>
 
-                      {/* Right Price (flex-1 h-[22px] text-[18px] font-medium leading-[22px] text-right text-[#021B17] whitespace-nowrap) */}
-                      <span className="flex-1 h-[22px] text-[18px] font-medium leading-[22px] text-right text-[#021B17] whitespace-nowrap">
+                      {/* Right Price */}
+                      <span className="text-[14px] sm:text-[17px] font-semibold leading-[20px] text-right text-[#021B17] whitespace-nowrap shrink-0">
                         {dish.price}
                       </span>
                     </div>
 
-                    {/* Italic Description (w-full h-[45px] text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3) */}
-                    <p className="w-full h-[45px] text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
+                    {/* Italic Description */}
+                    <p className="w-full min-h-[42px] text-[11.5px] sm:text-[12px] italic font-normal leading-[14px] sm:leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
                       {dish.desc}
                     </p>
 
-                    {/* Dual Stacked Action Buttons (w-full h-[65px] flex flex-col items-start gap-[5px] mt-auto) */}
-                    <div className="w-full h-[65px] flex flex-col items-start gap-[5px] mt-auto">
+                    {/* Dual Stacked Action Buttons */}
+                    <div className="w-full flex flex-col items-start gap-[5px] mt-auto pt-[2px]">
                       {/* Top Button: Add / Stepper */}
                       <AddOrStepperButton
                         dishId={dish.id}
@@ -816,13 +816,14 @@ export default function HomePage() {
                         serves={dish.serves}
                         image={dish.image}
                         variant="grid"
+                        textSizeClass="text-[14px] sm:text-[16px]"
                       />
 
                       {/* Bottom Button: Order Now */}
                       <button
                         type="button"
                         onClick={() => handleOpenDetails(dish)}
-                        className="w-full h-[31px] py-[5px] px-[25px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[16px] font-normal leading-[19px] text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform"
+                        className="w-full h-[31px] py-[5px] px-[12px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[14px] sm:text-[16px] font-normal leading-[19px] text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                       >
                         Order Now
                       </button>
@@ -832,12 +833,12 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            /* Rows Layout: Exact 187px Horizontal Row Card CSS (image_a5e9a2.jpg) */
+            /* Rows Layout: Horizontal Row Card */
             <div className="flex flex-col gap-[12px] w-full">
               {SUGGESTIONS_PRODUCTS.map((dish, idx) => (
                 <div
                   key={`row-${dish.id}-${idx}`}
-                  className="ios-card-morph w-full h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
+                  className="ios-card-morph w-full h-auto min-h-[164px] sm:h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
                   style={{
                     animationDelay: `${idx * 40}ms`,
                     background:
@@ -849,12 +850,12 @@ export default function HomePage() {
                     WebkitBackdropFilter: "blur(9.35px)",
                   }}
                 >
-                  {/* Top Content Row (h-[125px]) */}
-                  <div className="w-full h-[125px] flex flex-row justify-between items-start gap-[10px]">
-                    {/* Left Square Image (126px × 125px rounded-[20px]) */}
+                  {/* Top Content Row */}
+                  <div className="w-full min-h-[104px] sm:h-[125px] flex flex-row justify-between items-start gap-[10px]">
+                    {/* Left Square Image */}
                     <div
                       onClick={() => handleOpenDetails(dish)}
-                      className="w-[126px] h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                      className="w-[104px] h-[104px] sm:w-[126px] sm:h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -867,27 +868,27 @@ export default function HomePage() {
                       />
                     </div>
 
-                    {/* Right Info Stack (h-[125px] py-[6px]) */}
-                    <div className="flex-1 h-[125px] py-[6px] flex flex-col justify-between items-start min-w-0">
+                    {/* Right Info Stack */}
+                    <div className="flex-1 min-h-[104px] sm:h-[125px] py-[2px] sm:py-[6px] flex flex-col justify-between items-start min-w-0 gap-[4px]">
                       <h3
                         onClick={() => handleOpenDetails(dish)}
-                        className="text-[18px] font-medium leading-[22px] text-[#021B17] truncate w-full cursor-pointer"
+                        className="text-[16px] sm:text-[18px] font-medium leading-[20px] sm:leading-[22px] text-[#021B17] truncate w-full cursor-pointer"
                       >
                         {dish.title}
                       </h3>
 
-                      <div className="w-full flex flex-row justify-between items-center">
-                        <div className="px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                          <span className="text-[12px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap">
+                      <div className="w-full flex flex-row justify-between items-center gap-[6px]">
+                        <div className="px-[7px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                          <span className="text-[11px] sm:text-[12px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap truncate">
                             {dish.serves}
                           </span>
                         </div>
-                        <span className="text-[20px] font-semibold leading-[24px] text-[#021B17]">
+                        <span className="text-[17px] sm:text-[20px] font-semibold leading-[22px] text-[#021B17] whitespace-nowrap shrink-0">
                           {dish.price}
                         </span>
                       </div>
 
-                      <p className="text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
+                      <p className="text-[11.5px] sm:text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
                         {dish.desc}
                       </p>
                     </div>
@@ -902,11 +903,12 @@ export default function HomePage() {
                       serves={dish.serves}
                       image={dish.image}
                       variant="row"
+                      textSizeClass="text-[14px] sm:text-[16px]"
                     />
                     <button
                       type="button"
                       onClick={() => handleOpenDetails(dish)}
-                      className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[16px] font-normal text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform"
+                      className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[14px] sm:text-[16px] font-normal text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                     >
                       Order Now
                     </button>

@@ -3,17 +3,20 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Star, ShoppingBag, Eye, X } from "lucide-react";
-import { RAMADAN_SPECIAL_ITEMS, DishItem, RESTAURANT_INFO } from "@/data/ramadanData";
+import { RAMADAN_SPECIAL_ITEMS, DishItem } from "@/data/ramadanData";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export const RamadanSpecialCarousel: React.FC = () => {
   const [selectedDish, setSelectedDish] = useState<DishItem | null>(null);
 
+  useBodyScrollLock(!!selectedDish);
+
   const handleOrder = (dish: DishItem) => {
     const message = encodeURIComponent(
-      `Assalam Alaikum, I would like to order the Ramadan Special: *${dish.title}* (${dish.price}) from Qissa Restaurant.`
+      `*New Order — Qissa Restaurant & Grill*\n\n• 1x ${dish.title} (${dish.price})\n\n*Total:* ${dish.price} (Free Barsha Heights Delivery)`
     );
-    window.open(`https://wa.me/${RESTAURANT_INFO.whatsapp.replace(/[^0-9]/g, "")}?text=${message}`, "_blank");
+    window.open(`https://wa.me/971544243690?text=${message}`, "_blank");
   };
 
   return (

@@ -542,58 +542,59 @@ function MenuPageContent() {
   }, [searchQuery, selectedCategory]);
 
   return (
-    <div className="w-full sm:max-w-[430px] sm:mx-auto min-h-screen bg-[#F4F6F3] relative pb-[115px] select-none flex flex-col overflow-x-clip">
+    <div className="w-full sm:max-w-[430px] sm:mx-auto min-h-screen bg-[#F4F6F3] relative pb-[calc(115px+env(safe-area-inset-bottom,0px))] select-none flex flex-col overflow-x-clip">
       {/* ========================================================= */}
       {/* STICKY COMPACT CATEGORY PILL BAR (image_a513e5.png)        */}
-      {/* Ultra-smooth iOS spring slide-down when original strip out */}
       {/* ========================================================= */}
-      <div
-        className={`fixed top-0 left-1/2 -translate-x-1/2 w-full sm:max-w-[430px] z-30 select-none transition-all duration-350 ease-[cubic-bezier(0.28,1.28,0.42,1)] ${
-          isStickyVisible
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-full pointer-events-none"
-        }`}
-      >
-        {/* Top Gold Accent Bar (5px) & Pale-Sage Backdrop */}
-        <div className="w-full bg-[#F4F6F3]/95 backdrop-blur-md border-t-[5px] border-t-[#A06D2A] shadow-[0px_4px_14px_rgba(0,0,0,0.06)] py-[10px] px-[16px]">
-          {/* Horizontal Scrollable Pill Row */}
-          <div
-            ref={stickyPillsRowRef}
-            className="flex flex-row items-center gap-[10px] overflow-x-auto no-scrollbar"
-          >
-            {CATEGORIES_DATA.map((cat) => {
-              const isActive = (activeCategory || "Biryani & Pulao") === cat.name;
+      <div className="fixed top-0 left-0 right-0 flex justify-center z-30 pointer-events-none select-none">
+        <div
+          className={`w-full sm:max-w-[430px] transition-[transform,opacity] duration-250 ease-out ${
+            isStickyVisible
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 -translate-y-full pointer-events-none"
+          }`}
+        >
+          {/* Top Gold Accent Bar (5px) & Pale-Sage Backdrop */}
+          <div className="w-full bg-[#F4F6F3]/95 backdrop-blur-md border-t-[5px] border-t-[#A06D2A] shadow-[0px_4px_14px_rgba(0,0,0,0.06)] py-[10px] px-[16px]">
+            {/* Horizontal Scrollable Pill Row */}
+            <div
+              ref={stickyPillsRowRef}
+              className="flex flex-row items-center gap-[10px] overflow-x-auto no-scrollbar"
+            >
+              {CATEGORIES_DATA.map((cat) => {
+                const isActive = (activeCategory || "Biryani & Pulao") === cat.name;
 
-              return (
-                <button
-                  key={`sticky-${cat.id}`}
-                  data-category={cat.name}
-                  type="button"
-                  onClick={() => scrollToCategory(cat.name, cat.id)}
-                  className="h-[44px] px-[22px] rounded-[16px] text-[16px] font-medium whitespace-nowrap shrink-0 flex items-center justify-center transition-all duration-250 cursor-pointer active:scale-95"
-                  style={
-                    isActive
-                      ? {
-                          background:
-                            "linear-gradient(180deg, #32433B 0%, #24352D 100%)",
-                          boxShadow:
-                            "inset 0px 2px 3px rgba(255, 255, 255, 0.25), 0px 2px 6px rgba(50, 67, 59, 0.22)",
-                          color: "#FFFFFF",
-                        }
-                      : {
-                          background:
-                            "linear-gradient(180deg, #ECECEC 0%, #FFFFFF 100%)",
-                          border: "0.8px solid #DCDCDC",
-                          boxShadow:
-                            "inset 0px 3px 3px #FFFFFF, 0px 2px 5px rgba(0, 0, 0, 0.04)",
-                          color: "#26352E",
-                        }
-                  }
-                >
-                  {cat.name}
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={`sticky-${cat.id}`}
+                    data-category={cat.name}
+                    type="button"
+                    onClick={() => scrollToCategory(cat.name, cat.id)}
+                    className="h-[44px] px-[22px] rounded-[16px] text-[16px] font-medium whitespace-nowrap shrink-0 flex items-center justify-center transition-colors duration-200 ease-out cursor-pointer active:scale-95"
+                    style={
+                      isActive
+                        ? {
+                            background:
+                              "linear-gradient(180deg, #32433B 0%, #24352D 100%)",
+                            boxShadow:
+                              "inset 0px 2px 3px rgba(255, 255, 255, 0.25), 0px 2px 6px rgba(50, 67, 59, 0.22)",
+                            color: "#FFFFFF",
+                          }
+                        : {
+                            background:
+                              "linear-gradient(180deg, #ECECEC 0%, #FFFFFF 100%)",
+                            border: "0.8px solid #DCDCDC",
+                            boxShadow:
+                              "inset 0px 3px 3px #FFFFFF, 0px 2px 5px rgba(0, 0, 0, 0.04)",
+                            color: "#26352E",
+                          }
+                    }
+                  >
+                    {cat.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -643,8 +644,8 @@ function MenuPageContent() {
           </h1>
         </div>
 
-        {/* Working Search Bar & Filter Trigger Row (h-[50px] gap-[20px] pb-[8px]) */}
-        <div className="px-[16px] pb-[10px] w-full flex items-center gap-[20px]">
+        {/* Working Search Bar & Filter Trigger Row (h-[50px] gap-[12px] sm:gap-[20px] pb-[8px]) */}
+        <div className="px-[16px] pb-[10px] w-full flex items-center gap-[12px] sm:gap-[20px]">
           {/* Glass Search Input */}
           <div
             className="flex-1 h-[48px] rounded-[1000px] px-[14px] flex items-center gap-[10px] relative transition-all"
@@ -796,13 +797,13 @@ function MenuPageContent() {
           </h2>
         </div>
 
-        {/* 2-Column Dish Cards (h-[323px] w-full grid grid-cols-2 gap-[20px]) */}
-        <div className="w-full grid grid-cols-2 gap-[12px] sm:gap-[20px]">
+        {/* 2-Column Dish Cards (w-full grid grid-cols-2 gap-[10px] sm:gap-[20px]) */}
+        <div className="w-full grid grid-cols-2 gap-[10px] sm:gap-[20px]">
           {[POPULAR_SLIDES[currentSlide].card1, POPULAR_SLIDES[currentSlide].card2].map(
             (dish) => (
               <div
                 key={dish.id}
-                className="h-[323px] p-[10px] rounded-[25px] flex flex-col items-center justify-between box-border text-center"
+                className="h-auto min-h-[296px] sm:min-h-[323px] p-[10px] rounded-[25px] flex flex-col items-center justify-between gap-[8px] box-border text-center"
                 style={{
                   background: "linear-gradient(180deg, #1D4C3D 0%, #205B4A 100%)",
                   border: "0.5px solid rgba(255, 255, 255, 0.48)",
@@ -810,8 +811,8 @@ function MenuPageContent() {
                     "0px 5px 8.3px rgba(0, 0, 0, 0.17), inset 0px 3px 5.5px rgba(255, 255, 255, 0.35), inset 0px -4px 5.5px rgba(255, 255, 255, 0.22)",
                 }}
               >
-                {/* Dish Image (h-[169px] w-full rounded-[20px] object-cover) */}
-                <div className="w-full h-[169px] rounded-[20px] overflow-hidden bg-black/10 shrink-0">
+                {/* Dish Image (aspect-square sm:h-[169px] w-full rounded-[20px] object-cover) */}
+                <div className="w-full aspect-square sm:aspect-auto sm:h-[169px] rounded-[20px] overflow-hidden bg-black/10 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={assetPath(dish.image)}
@@ -825,10 +826,10 @@ function MenuPageContent() {
 
                 {/* Title & Subtitle Stack */}
                 <div className="w-full flex flex-col items-center gap-[4px] px-1">
-                  <h3 className="text-[15px] font-medium leading-tight text-[#FFFFFF] truncate w-full">
+                  <h3 className="text-[14px] sm:text-[15px] font-medium leading-tight text-[#FFFFFF] line-clamp-1 w-full">
                     {dish.title}
                   </h3>
-                  <p className="text-[12px] font-normal leading-snug text-[#FFFFFF]/85 line-clamp-2">
+                  <p className="text-[11.5px] sm:text-[12px] font-normal leading-snug text-[#FFFFFF]/85 line-clamp-2">
                     {dish.desc}
                   </p>
                 </div>
@@ -839,7 +840,7 @@ function MenuPageContent() {
                   <button
                     type="button"
                     onClick={() => handleOpenDetails(dish)}
-                    className="w-full h-[29px] rounded-[89px] bg-[#F0DAA6] shadow-[inset_0px_3px_5.5px_#FDF4DD] text-[#094339] text-[16px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                    className="w-full h-[29px] rounded-[89px] bg-[#F0DAA6] shadow-[inset_0px_3px_5.5px_#FDF4DD] text-[#094339] text-[14.5px] sm:text-[16px] font-medium flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
                   >
                     Order
                   </button>
@@ -930,14 +931,14 @@ function MenuPageContent() {
       {/* 5. "COMPLETE MENU" HEADER + GRID / ROWS TOGGLE            */}
       {/* ========================================================= */}
       <section className="px-[16px] relative z-10">
-        {/* Section Header (py-[15px] w-full h-[62px] flex justify-between items-center) */}
-        <div className="py-[15px] w-full h-[62px] flex justify-between items-center">
-          <h2 className="text-[24px] font-medium leading-[29px] text-[#000000]">
+        {/* Section Header (py-[15px] w-full min-h-[62px] flex justify-between items-center gap-2) */}
+        <div className="py-[15px] w-full min-h-[62px] flex justify-between items-center gap-2">
+          <h2 className="text-[20px] sm:text-[24px] font-medium leading-[26px] sm:leading-[29px] text-[#000000]">
             Complete Menu
           </h2>
 
-          {/* Right Segmented Toggle (w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate) */}
-          <div className="w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate">
+          {/* Right Segmented Toggle (w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate shrink-0) */}
+          <div className="w-[136px] sm:w-[155px] h-[32px] p-[2px] rounded-[59px] bg-[#FFFFFF] flex items-center shadow-sm relative isolate shrink-0">
             {/* Sliding Pill Indicator with spring transition */}
             <div
               className="absolute top-[2px] bottom-[2px] w-[calc(50%-2px)] rounded-[1000px] bg-[#32433B] shadow-[0px_2px_20px_rgba(0,0,0,0.06)] pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
@@ -1013,7 +1014,7 @@ function MenuPageContent() {
                   {category.items.map((dish, idx) => (
                     <div
                       key={`grid-${dish.id}-${idx}`}
-                      className="ios-card-morph w-full max-w-[195px] h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[10px] box-border"
+                      className="ios-card-morph w-full max-w-[195px] h-auto min-h-[340px] sm:min-h-[376px] p-[10px] rounded-[25px] flex flex-col items-center gap-[8px] sm:gap-[10px] box-border"
                       style={{
                         animationDelay: `${idx * 40}ms`,
                         background:
@@ -1025,54 +1026,54 @@ function MenuPageContent() {
                         WebkitBackdropFilter: "blur(9.35px)",
                       }}
                     >
-                      {/* Product Image (w-full h-[174px] rounded-[20px] object-cover shrink-0) */}
+                      {/* Product Image */}
                       <div
                         onClick={() => handleOpenDetails(dish)}
-                        className="w-full h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                        className="w-full aspect-square sm:aspect-auto sm:h-[174px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={assetPath(dish.image)}
                           alt={dish.title}
-                          className="w-full h-[174px] rounded-[20px] object-cover shrink-0 hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full rounded-[20px] object-cover hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
                             (e.target as HTMLImageElement).src = assetPath("/images/chicken-biryani.png");
                           }}
                         />
                       </div>
 
-                      {/* Content & Action Stack (w-full h-[171px] flex flex-col items-start gap-[7px] shrink-0) */}
-                      <div className="w-full h-[171px] flex flex-col items-start gap-[7px] shrink-0">
-                        {/* Dish Title (w-full h-[18px] text-[15px] font-medium leading-[18px] text-[#021B17] truncate) */}
+                      {/* Content & Action Stack */}
+                      <div className="w-full flex-1 flex flex-col items-start gap-[6px] sm:gap-[7px] min-w-0">
+                        {/* Dish Title */}
                         <h4
                           onClick={() => handleOpenDetails(dish)}
-                          className="w-full h-[18px] text-[15px] font-medium leading-[18px] text-[#021B17] truncate cursor-pointer hover:underline"
+                          className="w-full min-h-[34px] text-[14px] sm:text-[15px] font-medium leading-[17px] sm:leading-[18px] text-[#021B17] line-clamp-2 cursor-pointer hover:underline"
                         >
                           {dish.title}
                         </h4>
 
-                        {/* Serving Pill & Price Row (w-full h-[22px] flex flex-row justify-between items-center) */}
-                        <div className="w-full h-[22px] flex flex-row justify-between items-center">
+                        {/* Serving Pill & Price Row */}
+                        <div className="w-full min-h-[22px] flex flex-row justify-between items-center gap-[4px]">
                           {/* Left Serving Badge */}
-                          <div className="w-[92px] h-[19px] py-[2px] px-[5px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                            <span className="text-[12px] italic font-normal leading-[15px] text-[#0F493F] whitespace-nowrap">
+                          <div className="px-[6px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                            <span className="text-[10.5px] sm:text-[11.5px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap truncate">
                               {dish.serves}
                             </span>
                           </div>
 
                           {/* Right Price */}
-                          <span className="flex-1 h-[22px] text-[18px] font-medium leading-[22px] text-right text-[#021B17] whitespace-nowrap">
+                          <span className="text-[14px] sm:text-[17px] font-semibold leading-[20px] text-right text-[#021B17] whitespace-nowrap shrink-0">
                             {dish.price}
                           </span>
                         </div>
 
-                        {/* Italic Description (w-full h-[45px] text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3) */}
-                        <p className="w-full h-[45px] text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
+                        {/* Italic Description */}
+                        <p className="w-full min-h-[42px] text-[11.5px] sm:text-[12px] italic font-normal leading-[14px] sm:leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-3">
                           {dish.desc}
                         </p>
 
                         {/* Dual Stacked Action Buttons */}
-                        <div className="w-full h-[65px] flex flex-col items-start gap-[5px] mt-auto">
+                        <div className="w-full flex flex-col items-start gap-[5px] mt-auto pt-[2px]">
                           {/* Top Button: Add / Stepper */}
                           <AddOrStepperButton
                             dishId={dish.id}
@@ -1081,13 +1082,14 @@ function MenuPageContent() {
                             serves={dish.serves}
                             image={dish.image}
                             variant="grid"
+                            textSizeClass="text-[14px] sm:text-[16px]"
                           />
 
                           {/* Bottom Button: Order Now */}
                           <button
                             type="button"
                             onClick={() => handleOpenDetails(dish)}
-                            className="w-full h-[31px] py-[5px] px-[25px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[16px] font-normal leading-[19px] text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform"
+                            className="w-full h-[31px] py-[5px] px-[12px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] flex items-center justify-center text-[14px] sm:text-[16px] font-normal leading-[19px] text-[#FFFFFF] cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                           >
                             Order Now
                           </button>
@@ -1097,12 +1099,12 @@ function MenuPageContent() {
                   ))}
                 </div>
               ) : (
-                /* Category Products: Exact 187px Horizontal Row Card CSS (image_a5e9a2.jpg) */
+                /* Category Products: Horizontal Row Card */
                 <div className="flex flex-col gap-[12px] w-full">
                   {category.items.map((dish, idx) => (
                     <div
                       key={`row-${dish.id}-${idx}`}
-                      className="ios-card-morph w-full h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
+                      className="ios-card-morph w-full h-auto min-h-[164px] sm:h-[187px] p-[10px] rounded-[25px] flex flex-col justify-center gap-[10px] box-border"
                       style={{
                         animationDelay: `${idx * 40}ms`,
                         background:
@@ -1114,12 +1116,12 @@ function MenuPageContent() {
                         WebkitBackdropFilter: "blur(9.35px)",
                       }}
                     >
-                      {/* Top Content Row (h-[125px]) */}
-                      <div className="w-full h-[125px] flex flex-row justify-between items-start gap-[10px]">
-                        {/* Left Square Image (126px × 125px rounded-[20px]) */}
+                      {/* Top Content Row */}
+                      <div className="w-full min-h-[104px] sm:h-[125px] flex flex-row justify-between items-start gap-[10px]">
+                        {/* Left Square Image */}
                         <div
                           onClick={() => handleOpenDetails(dish)}
-                          className="w-[126px] h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
+                          className="w-[104px] h-[104px] sm:w-[126px] sm:h-[125px] rounded-[20px] overflow-hidden bg-black/5 shrink-0 cursor-pointer"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -1132,27 +1134,27 @@ function MenuPageContent() {
                           />
                         </div>
 
-                        {/* Right Info Stack (h-[125px] py-[6px]) */}
-                        <div className="flex-1 h-[125px] py-[6px] flex flex-col justify-between items-start min-w-0">
+                        {/* Right Info Stack */}
+                        <div className="flex-1 min-h-[104px] sm:h-[125px] py-[2px] sm:py-[6px] flex flex-col justify-between items-start min-w-0 gap-[4px]">
                           <h4
                             onClick={() => handleOpenDetails(dish)}
-                            className="text-[18px] font-medium leading-[22px] text-[#021B17] truncate w-full cursor-pointer hover:underline"
+                            className="text-[16px] sm:text-[18px] font-medium leading-[20px] sm:leading-[22px] text-[#021B17] truncate w-full cursor-pointer hover:underline"
                           >
                             {dish.title}
                           </h4>
 
-                          <div className="w-full flex flex-row justify-between items-center">
-                            <div className="px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink-0">
-                              <span className="text-[12px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap">
+                          <div className="w-full flex flex-row justify-between items-center gap-[6px]">
+                            <div className="px-[7px] sm:px-[8px] h-[19px] rounded-[58px] bg-[rgba(112,171,144,0.37)] flex items-center justify-center shrink min-w-0">
+                              <span className="text-[11px] sm:text-[12px] italic font-normal leading-none text-[#0F493F] whitespace-nowrap truncate">
                                 {dish.serves}
                               </span>
                             </div>
-                            <span className="text-[20px] font-semibold leading-[24px] text-[#021B17]">
+                            <span className="text-[17px] sm:text-[20px] font-semibold leading-[22px] text-[#021B17] whitespace-nowrap shrink-0">
                               {dish.price}
                             </span>
                           </div>
 
-                          <p className="text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
+                          <p className="text-[11.5px] sm:text-[12px] italic font-normal leading-[15px] text-[rgba(0,0,0,0.63)] line-clamp-2">
                             {dish.desc}
                           </p>
                         </div>
@@ -1167,11 +1169,12 @@ function MenuPageContent() {
                           serves={dish.serves}
                           image={dish.image}
                           variant="row"
+                          textSizeClass="text-[14px] sm:text-[16px]"
                         />
                         <button
                           type="button"
                           onClick={() => handleOpenDetails(dish)}
-                          className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[16px] font-normal text-[#FFFFFF] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                          className="flex-1 h-[31px] rounded-[89px] bg-[#32433B] hover:bg-[#25322c] border border-[rgba(103,103,103,0.34)] shadow-[inset_0px_1px_2.1px_rgba(255,255,255,0.49)] text-[14px] sm:text-[16px] font-normal text-[#FFFFFF] flex items-center justify-center cursor-pointer active:scale-95 transition-transform whitespace-nowrap"
                         >
                           Order Now
                         </button>

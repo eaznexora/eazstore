@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface AboutTimetableModalProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
 }) => {
   const [isClosing, setIsClosing] = useState<boolean>(false);
   const [shouldRender, setShouldRender] = useState<boolean>(false);
+
+  useBodyScrollLock(shouldRender);
 
   useEffect(() => {
     if (isOpen) {
@@ -43,7 +46,7 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-black/15 backdrop-blur-[1px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-40 bg-black/15 backdrop-blur-[1px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       />

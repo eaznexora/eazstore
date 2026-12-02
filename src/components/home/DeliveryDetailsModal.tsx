@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useProfile } from "@/context/ProfileContext";
 import { useOrder } from "@/context/OrderContext";
 import { ProductDetailsItem } from "@/components/home/ProductDetailsModal";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import {
   calculateDistanceKm,
   MAX_DELIVERY_RADIUS_KM,
@@ -29,9 +30,11 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
 }) => {
   const router = useRouter();
   const { profile, updateProfile } = useProfile();
-  const { items: orderItems, showConfirmedAlert } = useOrder();
+  const { items: orderItems, finalTotal, showConfirmedAlert } = useOrder();
   const [isClosing, setIsClosing] = useState<boolean>(false);
   const [shouldRender, setShouldRender] = useState<boolean>(isOpen);
+
+  useBodyScrollLock(shouldRender);
 
   // Form Fields
   const [name, setName] = useState<string>("");
@@ -44,16 +47,14 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
     address?: boolean;
   }>({});
 
-  // Pre-fill saved profile details when modal opens
+  // Pre-fill saved profile details (or reset to empty) when modal opens
   useEffect(() => {
     if (isOpen && profile) {
-      if (profile.name) setName(profile.name);
-      if (profile.phone) {
-        // Strip leading +971 if input shows +971 prefix separately
-        const cleanedPhone = profile.phone.replace(/^\+971\s*/, "");
-        setPhone(cleanedPhone);
-      }
-      if (profile.address) setAddress(profile.address);
+      setName(profile.name || "");
+      const cleanedPhone = (profile.phone || "").replace(/^\+971\s*/, "");
+      setPhone(cleanedPhone);
+      setAddress(profile.address || "");
+      setErrors({});
     }
   }, [isOpen, profile]);
 
@@ -187,12 +188,13 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
       return;
     }
 
+    const cleanedNumber = phone.trim();
+    const formattedPhone = cleanedNumber.startsWith("+971")
+      ? cleanedNumber
+      : `+971 ${cleanedNumber}`;
+
     // Save to profile store if checkbox is checked
     if (saveForFuture) {
-      const cleanedNumber = phone.trim();
-      const formattedPhone = cleanedNumber.startsWith("+971")
-        ? cleanedNumber
-        : `+971 ${cleanedNumber}`;
       updateProfile({
         name: name.trim(),
         phone: formattedPhone,
@@ -200,47 +202,60 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
       });
     }
 
-    // Build verified distance and pin lines
-    const distanceLine =
-      userDistance !== null
-        ? `• *Verified Distance:* ${userDistance} km from Qissa Barsha Heights`
-        : isManualVerified
-        ? `• *Delivery Zone:* Barsha Heights (Verified Customer Location)`
-        : `• *Delivery Zone:* Barsha Heights (Within 2 km Guarantee)`;
+    const isBatchOrder =
+      product?.id === "order-summary-batch" && orderItems.length > 0;
 
-    const pinLine = userCoords
-      ? `• *Live Pin:* https://maps.google.com/?q=${userCoords.lat},${userCoords.lng}`
-      : "";
+    const itemLines: string[] = [];
+    let grandTotal = 0;
+
+    if (isBatchOrder) {
+      orderItems.forEach((it) => {
+        itemLines.push(`• ${it.quantity}x ${it.title} (${it.itemTotal} AED)`);
+        if (it.selectedAddons && it.selectedAddons.length > 0) {
+          const addonsText = it.selectedAddons
+            .map((a) => `${it.quantity}x ${a.name}`)
+            .join(", ");
+          itemLines.push(`  └ Add-ons: ${addonsText}`);
+        }
+      });
+      grandTotal = finalTotal;
+    } else {
+      const qty = product?.quantity && product.quantity > 0 ? product.quantity : 1;
+      const numericPrice =
+        parseFloat((product?.price || "0").replace(/[^0-9.]/g, "")) || 0;
+      itemLines.push(
+        `• ${qty}x ${product?.title || "Order Item"} (${numericPrice} AED)`
+      );
+      if (product?.selectedAddons && product.selectedAddons.length > 0) {
+        const addonsText = product.selectedAddons
+          .map((a) => `${qty}x ${a.name}`)
+          .join(", ");
+        itemLines.push(`  └ Add-ons: ${addonsText}`);
+      }
+      grandTotal = numericPrice;
+    }
 
     const orderText = [
-      `*Assalam Alaikum, I would like to confirm my order from Qissa Restaurant & Grill:*`,
+      `*New Order — Qissa Restaurant & Grill*`,
       ``,
-      `*Customer Details:*`,
-      `• *Name:* ${name.trim()}`,
-      `• *Contact:* +971 ${phone.trim()}`,
-      `• *Delivery Address:* ${address.trim()}`,
-      distanceLine,
-      pinLine,
+      `*Customer:* ${name.trim()}`,
+      `*Phone:* ${formattedPhone}`,
+      `*Address:* ${address.trim()}`,
       ``,
-      `*Order Details:*`,
-      `• *Item:* ${product?.title || "Ramadan Special Item"}`,
-      `• *Price:* ${product?.price || "10 AED"}`,
-      `• *Serving:* ${product?.serves || "2 People"}`,
+      `*Items:*`,
+      ...itemLines,
       ``,
-      `*Delivery Guarantee:* Free Delivery within 30 Mins across Barsha Heights`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+      `*Total:* ${grandTotal} AED (Free Barsha Heights Delivery)`,
+    ].join("\n");
 
     window.open(
-      `https://wa.me/971556182340?text=${encodeURIComponent(orderText)}`,
+      `https://wa.me/971544243690?text=${encodeURIComponent(orderText)}`,
       "_blank"
     );
 
-    const confirmedLines =
-      product?.id === "order-summary-batch" && orderItems.length > 0
-        ? orderItems.map((it) => `${it.quantity}x ${it.title}`)
-        : [`1x ${product?.title || "Order Item"}`];
+    const confirmedLines = isBatchOrder
+      ? orderItems.map((it) => `${it.quantity}x ${it.title}`)
+      : [`${product?.quantity || 1}x ${product?.title || "Order Item"}`];
 
     handleClose();
     setTimeout(() => {
@@ -258,17 +273,17 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] flex items-center justify-center p-[16px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] flex items-center justify-center p-[16px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 2. Modal Container (398px max-width, min-h-[485px], py-[10px], rounded-[34px]) */}
+        {/* 2. Modal Container (398px max-width, max-h-[90vh], py-[10px], rounded-[34px]) */}
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Delivery Details"
           onClick={(e) => e.stopPropagation()}
-          className={`pointer-events-auto w-full max-w-[398px] min-h-[485px] py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-delivery-details-glass ${
+          className={`pointer-events-auto w-full max-w-[398px] max-h-[90vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-delivery-details-glass ${
             isClosing ? "dua-modal-close" : "dua-modal-open"
           }`}
           style={{
@@ -367,7 +382,7 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
                 <input
                   id="delivery-name"
                   type="text"
-                  placeholder="Name"
+                  placeholder="Enter your full name"
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -397,7 +412,7 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
                 <input
                   id="delivery-phone"
                   type="tel"
-                  placeholder="00000 0000"
+                  placeholder="5X XXX XXXX"
                   value={phone}
                   onChange={(e) => {
                     setPhone(e.target.value);
@@ -424,7 +439,7 @@ export const DeliveryDetailsModal: React.FC<DeliveryDetailsModalProps> = ({
                 <input
                   id="delivery-address"
                   type="text"
-                  placeholder="Delivery Address"
+                  placeholder="Building, Floor, Room / Street in Barsha Heights"
                   value={address}
                   onChange={(e) => {
                     setAddress(e.target.value);

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Heart, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export interface DuaItem {
   arabic: string;
@@ -55,6 +56,8 @@ export const DuaExpandedModal: React.FC<DuaExpandedModalProps> = ({
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState<boolean>(false);
   const [shouldRender, setShouldRender] = useState<boolean>(isOpen);
+
+  useBodyScrollLock(shouldRender);
 
   useEffect(() => {
     if (isOpen) {
@@ -115,7 +118,7 @@ export const DuaExpandedModal: React.FC<DuaExpandedModalProps> = ({
       <div
         onClick={handleClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] transition-opacity duration-200 ${
+        className={`fixed inset-0 z-50 bg-black/20 backdrop-blur-[2px] touch-none overscroll-contain transition-opacity duration-200 ${
           isClosing ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -126,7 +129,7 @@ export const DuaExpandedModal: React.FC<DuaExpandedModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Dua of the day expanded view"
-          className={`pointer-events-auto w-full max-w-[398px] h-[442px] py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-dua-modal-glass ${
+          className={`pointer-events-auto w-full max-w-[398px] max-h-[85vh] overflow-y-auto overscroll-contain touch-pan-y no-scrollbar min-h-[442px] py-[10px] rounded-[34px] flex flex-col items-center relative isolate select-none figma-dua-modal-glass ${
             isClosing ? "dua-modal-close" : "dua-modal-open"
           }`}
         >
