@@ -6,18 +6,41 @@ import { ProfileProvider } from "@/context/ProfileContext";
 import { PageTransitionWrapper } from "@/components/ui/PageTransitionWrapper";
 
 export const metadata: Metadata = {
-  title: "Qissa Restaurant & Grill — Ramadan Timetable & Luxury Storefront",
+  title:
+    "Qissa Restaurant & Grill — Authentic Biryani, Mandi & Kebabs in Barsha Heights",
   description:
-    "Explore Qissa's exclusive Ramadan collection, live prayer and Iftar countdown, authentic charcoal grills, and daily Ramadan duas in Dubai, UAE.",
+    "Order fresh, flavorful Biryani, Arabic Mandi, charcoal grills, and local favorites from Qissa Restaurant & Grill in Barsha Heights, Dubai. Fast 30-minute free delivery straight to your door.",
   keywords: [
-    "Qissa Restaurant",
-    "Ramadan Timetable Dubai",
-    "Iftar Dubai",
-    "Sehri Dubai",
+    "Qissa Restaurant & Grill",
+    "Barsha Heights Restaurant",
+    "Biryani Barsha Heights Dubai",
+    "Arabic Mandi Dubai",
     "Charcoal Grill Dubai",
-    "Ramadan Mubarak 1448",
+    "Qissa Digital Menu",
   ],
   authors: [{ name: "Qissa Restaurant & Grill" }],
+  openGraph: {
+    title: "Qissa Restaurant & Grill — Digital Menu & Fast Ordering",
+    description:
+      "Craving authentic Biryani, Arabic Mandi, or freshly grilled kebabs in Barsha Heights? Browse the Qissa digital menu and order in seconds with free 30-min delivery.",
+    siteName: "Qissa Restaurant & Grill",
+    type: "website",
+    images: [
+      {
+        url: "/qissa/images/chicken-biryani.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Qissa Restaurant & Grill — Authentic Biryani, Mandi & Kebabs in Barsha Heights",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Qissa Restaurant & Grill — Barsha Heights, Dubai",
+    description:
+      "Explore Qissa's full menu of Biryani, Arabic Mandi, curries, snacks & chai. Order online for free 30-minute delivery across Barsha Heights.",
+    images: ["/qissa/images/chicken-biryani.jpg"],
+  },
 };
 
 export const viewport: Viewport = {

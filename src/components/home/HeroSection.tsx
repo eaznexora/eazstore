@@ -18,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onMenuClick, onShareCl
     }
     if (navigator.share) {
       navigator.share({
-        title: "Qissa Restaurant & Grill — Ramadan Timetable",
+        title: "Qissa Restaurant & Grill — Digital Menu",
         url: window.location.href,
       }).catch(() => {});
     } else {
