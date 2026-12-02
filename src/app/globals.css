@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Amiri', 'Scheherazade New', 'Times New Roman', serif;
+}
+
+/* Base Body Setup */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #061F17;
+  color: #1A3026;
+  font-family: var(--font-inter);
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(11, 59, 43, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 78, 59, 0.25);
+  border-radius: 9999px;
+}
+
+/* Hide scrollbar for carousel but keep touch swiping */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Arabic typography styling */
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+/* Exact Figma Liquid Glass Verbatim Classes */
+.figma-glass-card {
+  background: linear-gradient(0deg, rgba(170, 192, 186, 0.21) 0%, rgba(255, 255, 255, 0.21) 100%);
+  border: 1px solid #FFFFFF;
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.25), inset 0px 4px 3px #FFFFFF;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: 30px;
+}
+
+.figma-glass-nav-pill {
+  background: linear-gradient(180deg, rgba(229, 229, 229, 0.13) 0%, rgba(238, 239, 237, 0.13) 65%, rgba(255, 255, 255, 0.13) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0px 0px 2.1px rgba(0, 0, 0, 0.09), inset 0px 1px 1px #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Crystal-Clear Apple iOS Liquid Glass Dock (Flat Center) */
+.liquid-glass-dock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 255, 255, 0.20) 100%);
+  -webkit-backdrop-filter: blur(2px) saturate(140%);
+  backdrop-filter: blur(2px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0px 12px 28px rgba(0, 0, 0, 0.14), inset 0px 2px 1.5px rgba(255, 255, 255, 0.98), inset 0px -2px 2px rgba(255, 255, 255, 0.70);
+  border-radius: 25px;
+}
+
+/* Edge-Only Optical Refraction Ring (Outer 8px Bevel Rim) */
+.liquid-glass-edge-ring {
+  padding: 8px;
+  -webkit-backdrop-filter: blur(4px) saturate(180%) brightness(108%);
+  backdrop-filter: blur(4px) saturate(180%) brightness(108%);
+  backdrop-filter: url(#liquid-glass-refraction) blur(4px) saturate(180%) brightness(108%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Exact Figma Hamburger Liquid Glass Card */
+.figma-hamburger-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.1), rgba(191, 191, 191, 0.1)), rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.22), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* Punchy iOS Spring Physics (Blooms from center of top-right hamburger button at 282px 32px) */
+@keyframes ios-spring-open {
+  0% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ios-spring-close {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+}
+
+.ios-popover-open {
+  transform-origin: 282px 32px;
+  animation: ios-spring-open 360ms cubic-bezier(0.28, 1.32, 0.42, 1) forwards;
+}
+
+.ios-popover-close {
+  transform-origin: 282px 32px;
+  animation: ios-spring-close 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Staggered Rows Animation */
+@keyframes ios-row-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ios-menu-item-1 { animation: ios-row-fade-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 40ms both; }
+.ios-menu-item-2 { animation: ios-row-fade-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 60ms both; }
+.ios-menu-item-3 { animation: ios-row-fade-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 80ms both; }
+.ios-menu-item-4 { animation: ios-row-fade-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 100ms both; }
+.ios-menu-item-5 { animation: ios-row-fade-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) 120ms both; }
+
+/* Exact Figma Dua of the Day Liquid Glass Modal */
+.figma-dua-modal-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.1), rgba(191, 191, 191, 0.1)), rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.25), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* Dua & Liquid Glass Modals iOS Spring Animations */
+@keyframes dua-modal-spring-open {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dua-modal-spring-close {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+
+.dua-modal-open {
+  animation: dua-modal-spring-open 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.dua-modal-close {
+  animation: dua-modal-spring-close 180ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Exact Figma About Timetable Liquid Glass Card */
+.figma-about-timetable-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.1), rgba(191, 191, 191, 0.1)), rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 36px rgba(0, 0, 0, 0.24), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* About Timetable Popover iOS Spring Physics (blooms from "i" button at 26px 26px) */
+.about-timetable-popover-open {
+  transform-origin: 26px 26px;
+  animation: ios-spring-open 360ms cubic-bezier(0.28, 1.32, 0.42, 1) forwards;
+}
+
+.about-timetable-popover-close {
+  transform-origin: 26px 26px;
+  animation: ios-spring-close 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Exact Figma Locate Qissa Liquid Glass Modal */
+.figma-locate-qissa-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.08), rgba(191, 191, 191, 0.08)), linear-gradient(0deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.25), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* Exact Figma Product Details Liquid Glass Modal */
+.figma-product-details-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.08), rgba(191, 191, 191, 0.08)), linear-gradient(0deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.25), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* Exact Figma Delivery Details Liquid Glass Modal */
+.figma-delivery-details-glass {
+  background: linear-gradient(0deg, rgba(191, 191, 191, 0.08), rgba(191, 191, 191, 0.08)), linear-gradient(0deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.25), inset 0px 1px 1px rgba(255, 255, 255, 0.85);
+  border-radius: 34px;
+}
+
+/* Fluid Card Layout Morph Animation (iOS Spring Transition) */
+@keyframes ios-card-spring-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ios-card-morph {
+  animation: ios-card-spring-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* iOS 26 Liquid Glass Alert Modal Spring Entrance */
+@keyframes ios-alert-spring-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ios-alert-spring {
+  animation: ios-alert-spring-in 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Minimal Route Page Transition (Opacity-only so fixed nav never gets trapped) */
+@keyframes ios-page-enter-anim {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.ios-page-enter {
+  animation: ios-page-enter-anim 220ms cubic-bezier(0.22, 1, 0.36, 1) none;
+}
+
+/* Bouncy iOS Spring Press ("Jiggle") on All Buttons & Interactive Squircles */
+button,
+[role="button"],
+.ios-spring-btn {
+  scale: 1;
+  transition-property: scale, background-color, opacity, box-shadow, border-color;
+  transition-duration: 320ms, 200ms, 200ms, 200ms, 200ms;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), ease, ease, ease, ease;
+}
+
+button:active:not(:disabled),
+[role="button"]:active,
+.ios-spring-btn:active {
+  scale: 0.93;
+  transition-duration: 100ms, 100ms, 100ms, 100ms, 100ms;
+  transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1), ease, ease, ease, ease;
+}
+
