@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js builds & caches
+.next/
+**/.next/
+out/
+**/out/
+*.tsbuildinfo
+
+# Environment & credential files (keep .env.example templates)
+.env
+*.env
+.env.*
+**/.env
+**/.env.local
+**/.env.*.local
+!.env.example
+!**/.env.example
+
+# Uploaded files (keep directory placeholder)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
