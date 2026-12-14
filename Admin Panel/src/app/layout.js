@@ -13,9 +13,9 @@ export const metadata = {
   title: "COCO N CURRY — Admin Panel",
   description: "Admin Panel for COCO N CURRY Digital Menu & Food Ordering Platform",
   icons: {
-    icon: "/images/logo-circle.png",
-    shortcut: "/images/logo-circle.png",
-    apple: "/images/logo-circle.png",
+    icon: "/admin/images/logo-circle.png",
+    shortcut: "/admin/images/logo-circle.png",
+    apple: "/admin/images/logo-circle.png",
   },
 };
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Lock, Mail, Loader2, AlertCircle } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { adminAssetPath } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -56,7 +57,7 @@ export default function LoginPage() {
         <div className="flex flex-col items-center text-center gap-2">
           <div className="h-[52px] flex items-center justify-center">
             <img
-              src="/images/logo-text.png"
+              src={adminAssetPath("/images/logo-text.png")}
               alt="COCO N CURRY"
               className="h-[48px] w-auto object-contain"
             />

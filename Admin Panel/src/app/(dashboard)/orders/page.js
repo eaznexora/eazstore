@@ -7,7 +7,7 @@ import CustomSelect from "@/components/ui/CustomSelect";
 import OrderCard from "@/components/ui/OrderCard";
 import UnavailableItemsModal from "@/components/modals/UnavailableItemsModal";
 import PosReceiptModal from "@/components/modals/PosReceiptModal";
-import { apiFetch } from "@/lib/api";
+import { adminAssetPath, apiFetch } from "@/lib/api";
 
 const RANGE_OPTIONS = [
   { id: "today", label: "Today" },
@@ -276,7 +276,7 @@ export default function OrdersPage() {
               className="w-[46px] h-[46px] rounded-full bg-[#E9E9E9]/80 border border-[#C8C8C8]/85 shadow-[0px_0px_1.5px_rgba(0,0,0,0.09),inset_0px_6px_3.7px_rgba(255,255,255,0.32),inset_0px_1px_0.7px_#FFFFFF] backdrop-blur-sm flex items-center justify-center shrink-0"
             >
               <img
-                src="/icons/buttons/back.svg"
+                src={adminAssetPath("/icons/buttons/back.svg")}
                 alt="Back"
                 className="w-[17px] h-[17px] object-contain"
               />
@@ -312,7 +312,7 @@ export default function OrdersPage() {
         <div className="pt-4">
           <div className="w-full h-[50px] rounded-full px-4 bg-[#E9E9E9]/80 border border-[#C8C8C8]/85 shadow-[0px_0px_1.5px_rgba(0,0,0,0.09),inset_0px_6px_3.7px_rgba(255,255,255,0.32),inset_0px_1px_0.7px_#FFFFFF] backdrop-blur-sm flex items-center gap-2">
             <img
-              src="/icons/search.svg"
+              src={adminAssetPath("/icons/search.svg")}
               alt="Search"
               className="w-[18px] h-[18px] object-contain shrink-0 opacity-75"
             />
@@ -420,7 +420,7 @@ export default function OrdersPage() {
                 className="w-[50px] h-[50px] rounded-full bg-[#E9E9E9]/80 border border-[#C8C8C8]/85 shadow-[0px_0px_1.5px_rgba(0,0,0,0.09),inset_0px_6px_3.7px_rgba(255,255,255,0.32),inset_0px_1px_0.7px_#FFFFFF] backdrop-blur-sm flex items-center justify-center shrink-0"
               >
                 <img
-                  src="/icons/buttons/back.svg"
+                  src={adminAssetPath("/icons/buttons/back.svg")}
                   alt="Back"
                   className="w-[18px] h-[18px] object-contain"
                 />
@@ -452,7 +452,7 @@ export default function OrdersPage() {
           <div className="p-4">
             <div className="w-full h-[50px] rounded-full px-4 bg-[#E9E9E9]/80 border border-[#C8C8C8]/85 shadow-[0px_0px_1.5px_rgba(0,0,0,0.09),inset_0px_6px_3.7px_rgba(255,255,255,0.32),inset_0px_1px_0.7px_#FFFFFF] backdrop-blur-sm flex items-center gap-2">
               <img
-                src="/icons/search.svg"
+                src={adminAssetPath("/icons/search.svg")}
                 alt="Search"
                 className="w-[18px] h-[18px] object-contain shrink-0 opacity-75"
               />

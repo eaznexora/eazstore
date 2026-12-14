@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
+import { adminAssetPath } from "@/lib/api";
 
 const TIME_SLOTS = ["Dinner", "Breakfast", "Lunch", "Snacks"];
 const SERVING_OPTIONS = ["1 Person", "2 People", "3-4 People", "Family (5+)"];
@@ -21,10 +22,10 @@ const INITIAL_INCLUDED_ITEMS = [
 ];
 
 const INITIAL_ADDONS = [
-  { id: "addon-1", title: "Raita", price: "+4", image: "/images/test dish.png" },
-  { id: "addon-2", title: "Raita", price: "+4", image: "/images/test dish.png" },
-  { id: "addon-3", title: "Raita", price: "+4", image: "/images/test dish.png" },
-  { id: "addon-4", title: "Raita", price: "+4", image: "/images/test dish.png" },
+  { id: "addon-1", title: "Raita", price: "+4", image: adminAssetPath("/images/test dish.png") },
+  { id: "addon-2", title: "Raita", price: "+4", image: adminAssetPath("/images/test dish.png") },
+  { id: "addon-3", title: "Raita", price: "+4", image: adminAssetPath("/images/test dish.png") },
+  { id: "addon-4", title: "Raita", price: "+4", image: adminAssetPath("/images/test dish.png") },
 ];
 
 const floatingGlassButtonStyle = {
@@ -41,7 +42,7 @@ export default function AddDishPage() {
     "Break your fast with a feast of delicious flavours and traditional favourites."
   );
   const [selectedSlots, setSelectedSlots] = useState(["Dinner"]);
-  const [imageSrc, setImageSrc] = useState("/images/test dish.png");
+  const [imageSrc, setImageSrc] = useState(adminAssetPath("/images/test dish.png"));
   const [isImageCleared, setIsImageCleared] = useState(false);
 
   const [servingIdx, setServingIdx] = useState(1);
@@ -116,7 +117,7 @@ export default function AddDishPage() {
   };
 
   const handleResetImage = () => {
-    setImageSrc("/images/test dish.png");
+    setImageSrc(adminAssetPath("/images/test dish.png"));
     setIsImageCleared(true);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -154,7 +155,7 @@ export default function AddDishPage() {
         id: `addon-${Date.now()}`,
         title: "Raita",
         price: "+4",
-        image: "/images/test dish.png",
+        image: adminAssetPath("/images/test dish.png"),
       },
     ]);
   };
@@ -243,7 +244,7 @@ export default function AddDishPage() {
                     className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
                   >
                     <img
-                      src="/icons/edit.svg"
+                      src={adminAssetPath("/icons/edit.svg")}
                       alt="Edit"
                       className="w-[14px] h-[14px] object-contain"
                     />
@@ -279,7 +280,7 @@ export default function AddDishPage() {
                     className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
                   >
                     <img
-                      src="/icons/edit.svg"
+                      src={adminAssetPath("/icons/edit.svg")}
                       alt="Edit"
                       className="w-[14px] h-[14px] object-contain"
                     />
@@ -304,7 +305,7 @@ export default function AddDishPage() {
                       className="w-[20px] h-[20px] flex items-center justify-center cursor-pointer"
                     >
                       <img
-                        src="/icons/search.svg"
+                        src={adminAssetPath("/icons/search.svg")}
                         alt="Search"
                         className="w-[18px] h-[18px] object-contain"
                       />
@@ -315,7 +316,7 @@ export default function AddDishPage() {
                       className="w-[20px] h-[20px] flex items-center justify-center cursor-pointer"
                     >
                       <img
-                        src="/icons/dropdown.svg"
+                        src={adminAssetPath("/icons/dropdown.svg")}
                         alt="Dropdown"
                         className="w-[14.42px] h-[8.12px] object-contain"
                       />
@@ -404,7 +405,7 @@ export default function AddDishPage() {
                   className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
                 >
                   <img
-                    src="/icons/edit.svg"
+                    src={adminAssetPath("/icons/edit.svg")}
                     alt="Edit"
                     className="w-[14px] h-[14px] object-contain"
                   />
@@ -601,7 +602,7 @@ export default function AddDishPage() {
                             className="w-[20px] h-[20px] flex justify-center items-center shrink-0 cursor-pointer"
                           >
                             <img
-                              src="/icons/edit.svg"
+                              src={adminAssetPath("/icons/edit.svg")}
                               alt="Edit"
                               className="w-[12px] h-[12px] object-contain"
                             />
@@ -640,7 +641,7 @@ export default function AddDishPage() {
                   className="w-[42px] h-[42px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
                 >
                   <img
-                    src="/icons/buttons/replace.svg"
+                    src={adminAssetPath("/icons/buttons/replace.svg")}
                     alt="Replace"
                     className="w-[19px] h-[19px] object-contain"
                   />
@@ -654,7 +655,7 @@ export default function AddDishPage() {
                   className="w-[42px] h-[42px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
                 >
                   <img
-                    src="/icons/buttons/delete.svg"
+                    src={adminAssetPath("/icons/buttons/delete.svg")}
                     alt="Delete"
                     className="w-[19px] h-[19px] object-contain"
                   />
@@ -699,7 +700,7 @@ export default function AddDishPage() {
                     className="w-[22px] h-[22px] flex items-center justify-center shrink-0 cursor-pointer"
                   >
                     <img
-                      src="/icons/edit.svg"
+                      src={adminAssetPath("/icons/edit.svg")}
                       alt="Edit"
                       className="w-[13px] h-[13px] object-contain"
                     />
@@ -916,7 +917,7 @@ export default function AddDishPage() {
             className="absolute top-[16px] left-[16px] w-[44px] h-[44px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
           >
             <img
-              src="/icons/buttons/back.svg"
+              src={adminAssetPath("/icons/buttons/back.svg")}
               alt="Back"
               className="w-[18px] h-[18px] object-contain"
             />
@@ -930,7 +931,7 @@ export default function AddDishPage() {
             className="absolute top-[16px] right-[16px] w-[44px] h-[44px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
           >
             <img
-              src="/icons/buttons/options.svg"
+              src={adminAssetPath("/icons/buttons/options.svg")}
               alt="Options"
               className="w-[18px] h-[18px] object-contain"
             />
@@ -946,7 +947,7 @@ export default function AddDishPage() {
               className="w-[44px] h-[44px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
             >
               <img
-                src="/icons/buttons/replace.svg"
+                src={adminAssetPath("/icons/buttons/replace.svg")}
                 alt="Replace"
                 className="w-[20px] h-[20px] object-contain"
               />
@@ -960,7 +961,7 @@ export default function AddDishPage() {
               className="w-[44px] h-[44px] rounded-full flex justify-center items-center cursor-pointer active:scale-[0.96] transition-transform duration-[120ms] ease-out"
             >
               <img
-                src="/icons/buttons/delete.svg"
+                src={adminAssetPath("/icons/buttons/delete.svg")}
                 alt="Delete"
                 className="w-[20px] h-[20px] object-contain"
               />
@@ -998,7 +999,7 @@ export default function AddDishPage() {
                 className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
               >
                 <img
-                  src="/icons/edit.svg"
+                  src={adminAssetPath("/icons/edit.svg")}
                   alt="Edit"
                   className="w-[13.24px] h-[13.14px] object-contain"
                 />
@@ -1035,7 +1036,7 @@ export default function AddDishPage() {
                 className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
               >
                 <img
-                  src="/icons/edit.svg"
+                  src={adminAssetPath("/icons/edit.svg")}
                   alt="Edit"
                   className="w-[13.24px] h-[13.14px] object-contain"
                 />
@@ -1058,7 +1059,7 @@ export default function AddDishPage() {
                   className="w-[20px] h-[20px] flex items-center justify-center cursor-pointer"
                 >
                   <img
-                    src="/icons/search.svg"
+                    src={adminAssetPath("/icons/search.svg")}
                     alt="Search"
                     className="w-[18px] h-[18px] object-contain"
                   />
@@ -1069,7 +1070,7 @@ export default function AddDishPage() {
                   className="w-[20px] h-[20px] flex items-center justify-center cursor-pointer"
                 >
                   <img
-                    src="/icons/dropdown.svg"
+                    src={adminAssetPath("/icons/dropdown.svg")}
                     alt="Dropdown"
                     className="w-[14.42px] h-[8.12px] object-contain"
                   />
@@ -1322,7 +1323,7 @@ export default function AddDishPage() {
                   className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
                 >
                   <img
-                    src="/icons/edit.svg"
+                    src={adminAssetPath("/icons/edit.svg")}
                     alt="Edit"
                     className="w-[13.24px] h-[13.14px] object-contain"
                   />
@@ -1386,7 +1387,7 @@ export default function AddDishPage() {
                 className="w-[24px] h-[24px] flex items-center justify-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
               >
                 <img
-                  src="/icons/edit.svg"
+                  src={adminAssetPath("/icons/edit.svg")}
                   alt="Edit"
                   className="w-[13.24px] h-[13.14px] object-contain"
                 />
@@ -1602,7 +1603,7 @@ export default function AddDishPage() {
                             className="w-[24px] h-[24px] flex justify-center items-center shrink-0 cursor-pointer active:scale-[0.95] transition-transform duration-[120ms]"
                           >
                             <img
-                              src="/icons/edit.svg"
+                              src={adminAssetPath("/icons/edit.svg")}
                               alt="Edit"
                               className="w-[13.24px] h-[13.14px] object-contain"
                             />

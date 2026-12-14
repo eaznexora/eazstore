@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Loader2, Search, Sparkles, X } from "lucide-react";
-import { apiFetch, resolveImageUrl } from "@/lib/api";
+import { adminAssetPath, apiFetch, resolveImageUrl } from "@/lib/api";
 
 export default function AddSpecialModal({ isOpen, onClose, onUpdated }) {
   const [dishes, setDishes] = useState([]);
@@ -167,7 +167,7 @@ export default function AddSpecialModal({ isOpen, onClose, onUpdated }) {
                       src={resolveImageUrl(dish.imageUrl)}
                       alt={dish.title}
                       onError={(e) => {
-                        e.currentTarget.src = "/images/test dish.png";
+                        e.currentTarget.src = adminAssetPath("/images/test dish.png");
                       }}
                       className="w-10 h-10 rounded-[10px] object-cover shrink-0 bg-[#F2F2F2]"
                     />

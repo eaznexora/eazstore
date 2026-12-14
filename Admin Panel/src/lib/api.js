@@ -2,11 +2,28 @@ export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
 ).replace(/\/+$/, "");
 
+export const ADMIN_BASE_PATH = "/admin";
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
 export const STOREFRONT_URL = (
   process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000/qissa"
 ).replace(/\/+$/, "");
 export const TOKEN_STORAGE_KEY = "eaz_admin_token";
+
+export function adminAssetPath(path) {
+  if (!path || typeof path !== "string") return path;
+  const trimmed = path.trim();
+  if (
+    !trimmed ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("blob:") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith(`${ADMIN_BASE_PATH}/`)
+  ) {
+    return trimmed;
+  }
+  return trimmed.startsWith("/") ? `${ADMIN_BASE_PATH}${trimmed}` : trimmed;
+}
 
 export function getStoredToken() {
   if (typeof window === "undefined") return null;
@@ -69,11 +86,18 @@ export function resolveImageUrl(url, fallback = DISH_PLACEHOLDER_DATA_URI) {
   ) {
     return trimmed;
   }
+  if (trimmed.startsWith(`${ADMIN_BASE_PATH}/`)) {
+    return trimmed;
+  }
   if (trimmed.startsWith("/uploads/")) {
     return `${BACKEND_ORIGIN}${trimmed}`;
   }
-  if (trimmed.startsWith("/icons/") || ADMIN_LOCAL_IMAGE_PATHS.has(trimmed)) {
-    return trimmed;
+  if (
+    trimmed.startsWith("/icons/") ||
+    trimmed.startsWith("/nav pill/") ||
+    ADMIN_LOCAL_IMAGE_PATHS.has(trimmed)
+  ) {
+    return adminAssetPath(trimmed);
   }
   if (trimmed.startsWith("/images/")) {
     return `${STOREFRONT_URL}${trimmed}`;
@@ -110,8 +134,12 @@ export async function apiFetch(endpoint, options = {}) {
   if (!response.ok) {
     if (response.status === 401 && !skipAuthRedirect && typeof window !== "undefined") {
       clearStoredToken();
-      if (!window.location.pathname.startsWith("/login")) {
-        window.location.href = "/login";
+      const loginPath = `${ADMIN_BASE_PATH}/login`;
+      if (
+        !window.location.pathname.startsWith(loginPath) &&
+        !window.location.pathname.startsWith("/login")
+      ) {
+        window.location.href = loginPath;
       }
     }
     const err = new Error(data?.error || data?.message || `Request failed (${response.status})`);

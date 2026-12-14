@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download, Printer, ReceiptText, X } from "lucide-react";
+import { adminAssetPath } from "@/lib/api";
 
 const DEFAULT_STORE_INFO = {
   name: "COCO N CURRY",
@@ -641,7 +642,7 @@ export default function PosReceiptModal({
             <div className="text-center space-y-1">
               <div className="flex items-center justify-center gap-2">
                 <img
-                  src="/images/logo-text.png"
+                  src={adminAssetPath("/images/logo-text.png")}
                   alt={store.name}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";

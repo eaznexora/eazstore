@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { apiFetch } from "@/lib/api";
+import { adminAssetPath, apiFetch } from "@/lib/api";
 
 const LOCAL_SLOT_IMAGE_FALLBACK = {
-  breakfast: "/images/meal-breakfast.jpg",
-  lunch: "/images/meal-lunch.jpg",
-  snacks: "/images/snacks.png",
-  dinner: "/images/dinner.png",
+  breakfast: adminAssetPath("/images/meal-breakfast.jpg"),
+  lunch: adminAssetPath("/images/meal-lunch.jpg"),
+  snacks: adminAssetPath("/images/snacks.png"),
+  dinner: adminAssetPath("/images/dinner.png"),
 };
 
 const DEFAULT_SLOTS_SKELETON = [
@@ -50,7 +50,7 @@ export default function MealSlotsGrid({ refreshKey = 0 }) {
         const bgImage =
           LOCAL_SLOT_IMAGE_FALLBACK[slot.slug] ||
           slot.imageUrl ||
-          "/images/meal-lunch.jpg";
+          adminAssetPath("/images/meal-lunch.jpg");
         const count = slot.availableItemCount ?? slot.itemCount ?? 0;
 
         return (

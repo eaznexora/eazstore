@@ -9,7 +9,7 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import { apiFetch, resolveImageUrl } from "@/lib/api";
+import { adminAssetPath, apiFetch, resolveImageUrl } from "@/lib/api";
 
 export default function UnavailableItemsModal({
   isOpen,
@@ -219,7 +219,7 @@ export default function UnavailableItemsModal({
                     src={resolveImageUrl(item.menuItemId?.imageUrl)}
                     alt={item.title}
                     onError={(e) => {
-                      e.currentTarget.src = "/images/test dish.png";
+                      e.currentTarget.src = adminAssetPath("/images/test dish.png");
                     }}
                     className="w-11 h-11 rounded-[10px] object-cover shrink-0 bg-[#F2F2F2]"
                   />

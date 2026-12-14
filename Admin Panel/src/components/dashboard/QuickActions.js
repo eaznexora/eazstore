@@ -3,13 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import AddCategoryModal from "@/components/modals/AddCategoryModal";
+import { adminAssetPath } from "@/lib/api";
 
 const QUICK_ACTIONS = [
   {
     id: "add-dish",
     line1: "Add a",
     line2: "Dish",
-    icon: "/icons/add a dish.svg",
+    icon: adminAssetPath("/icons/add a dish.svg"),
     iconClass: "w-[27px] h-[27px]",
     href: "/menu/add",
   },
@@ -17,7 +18,7 @@ const QUICK_ACTIONS = [
     id: "add-category",
     line1: "Add a",
     line2: "Category",
-    icon: "/icons/category.svg",
+    icon: adminAssetPath("/icons/category.svg"),
     iconClass: "w-[26px] h-[26px]",
     modal: "category",
   },
@@ -25,7 +26,7 @@ const QUICK_ACTIONS = [
     id: "add-special",
     line1: "Add Today\u2019s",
     line2: "Special",
-    icon: "/icons/special.svg",
+    icon: adminAssetPath("/icons/special.svg"),
     iconClass: "w-[28px] h-[28px]",
     href: "/special-items",
   },
@@ -33,7 +34,7 @@ const QUICK_ACTIONS = [
     id: "update-banner",
     line1: "Update",
     line2: "Banner",
-    icon: "/icons/banner.svg",
+    icon: adminAssetPath("/icons/banner.svg"),
     iconClass: "w-[24px] h-[24px]",
     href: "/banners",
   },

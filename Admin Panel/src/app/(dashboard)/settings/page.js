@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import { apiFetch } from "@/lib/api";
+import { adminAssetPath, apiFetch } from "@/lib/api";
 import { ADMIN_PAGE_DEFINITIONS, isMasterAdmin } from "@/lib/permissions";
 
 const TABS = [
@@ -339,7 +339,7 @@ export default function SettingsPage() {
               className="w-[46px] h-[46px] rounded-full bg-[#E9E9E9]/80 border border-[#C8C8C8]/85 shadow-[0px_0px_1.5px_rgba(0,0,0,0.09),inset_0px_6px_3.7px_rgba(255,255,255,0.32),inset_0px_1px_0.7px_#FFFFFF] backdrop-blur-sm flex items-center justify-center shrink-0"
             >
               <img
-                src="/icons/buttons/back.svg"
+                src={adminAssetPath("/icons/buttons/back.svg")}
                 alt="Back"
                 className="w-[17px] h-[17px] object-contain"
               />

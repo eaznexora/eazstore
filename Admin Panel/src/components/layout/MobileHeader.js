@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LogOut, ShieldCheck, Users } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { canAccessPage } from "@/lib/permissions";
+import { adminAssetPath } from "@/lib/api";
 
 const figmaCircleButtonStyle = {
   background: "linear-gradient(180deg, #E5E5E5 0%, #EEEFED 65%, #FFFFFF 100%)",
@@ -20,21 +21,21 @@ const MENU_ITEMS = [
     id: "categories",
     label: "Categories",
     href: "/categories",
-    icon: "/icons/category.svg",
+    icon: adminAssetPath("/icons/category.svg"),
   },
   {
     key: "special-items",
     id: "special-items",
     label: "Special Items",
     href: "/special-items",
-    icon: "/icons/special.svg",
+    icon: adminAssetPath("/icons/special.svg"),
   },
   {
     key: "banners",
     id: "banners",
     label: "Banners",
     href: "/banners",
-    icon: "/icons/banner.svg",
+    icon: adminAssetPath("/icons/banner.svg"),
   },
   {
     key: "profile",
@@ -48,7 +49,7 @@ const MENU_ITEMS = [
     id: "settings",
     label: "Settings",
     href: "/settings",
-    icon: "/icons/settings.svg",
+    icon: adminAssetPath("/icons/settings.svg"),
   },
 ];
 
@@ -124,7 +125,7 @@ export default function MobileHeader() {
       <header className="md:hidden relative flex items-center justify-between w-full h-[50px]">
         <div className="w-[138px] h-[50px] flex items-center shrink-0">
           <img
-            src="/images/logo-text.png"
+            src={adminAssetPath("/images/logo-text.png")}
             alt="COCO N CURRY"
             className="w-[138px] h-[50px] object-contain"
           />
@@ -140,7 +141,7 @@ export default function MobileHeader() {
             className="w-[50px] h-[50px] rounded-full flex items-center justify-center cursor-pointer active:scale-[0.97] active:opacity-85 transition-[transform,opacity] duration-[120ms] ease-out"
           >
             <img
-              src="/icons/buttons/hamburger.svg"
+              src={adminAssetPath("/icons/buttons/hamburger.svg")}
               alt="Menu"
               className="w-[20px] h-[16px]"
             />
@@ -156,7 +157,7 @@ export default function MobileHeader() {
               className="w-[50px] h-[50px] rounded-full flex items-center justify-center cursor-pointer active:scale-[0.97] active:opacity-85 transition-[transform,opacity] duration-[120ms] ease-out"
             >
               <img
-                src="/icons/buttons/profile.svg"
+                src={adminAssetPath("/icons/buttons/profile.svg")}
                 alt="Profile"
                 className="w-[24px] h-[24px]"
               />
@@ -248,7 +249,7 @@ export default function MobileHeader() {
             >
               <div className="w-[314px] h-[50px] px-[16px] flex flex-row justify-between items-center gap-[10px] z-[1]">
                 <img
-                  src="/images/logo-text.png"
+                  src={adminAssetPath("/images/logo-text.png")}
                   alt="COCO N CURRY"
                   className="w-[138px] h-[50px] object-contain"
                 />
@@ -260,7 +261,7 @@ export default function MobileHeader() {
                   className="w-[50px] h-[50px] rounded-[48px] bg-[rgba(109,109,119,0.3)] flex justify-center items-center cursor-pointer shrink-0 active:scale-[0.97] active:opacity-85 transition-[transform,opacity] duration-[120ms] ease-out"
                 >
                   <img
-                    src="/icons/buttons/cross.svg"
+                    src={adminAssetPath("/icons/buttons/cross.svg")}
                     alt="Close"
                     className="w-[18px] h-[18px] object-contain"
                   />

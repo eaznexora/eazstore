@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { adminAssetPath } from "@/lib/api";
 
 export default function MenuAddModal({
   isOpen,
@@ -113,7 +114,7 @@ export default function MenuAddModal({
             className="w-[50px] h-[50px] rounded-full bg-[#6D6D77]/30 flex items-center justify-center hover:bg-[#6D6D77]/40 transition-colors cursor-pointer active:scale-[0.96]"
           >
             <img
-              src="/icons/buttons/cross.svg"
+              src={adminAssetPath("/icons/buttons/cross.svg")}
               alt="Close"
               className="w-[17px] h-[17px] object-contain"
             />

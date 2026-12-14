@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { adminAssetPath } from "@/lib/api";
 
 const LEFT_TABS = [
   {
     id: "dashboard",
     label: "Dashboard",
     href: "/",
-    icon: "/nav pill/dashboard.svg",
+    icon: adminAssetPath("/nav pill/dashboard.svg"),
     isWhiteDefault: true,
     iconSize: "w-[24px] h-[24px]",
   },
@@ -16,7 +17,7 @@ const LEFT_TABS = [
     id: "menu",
     label: "Menu",
     href: "/menu",
-    icon: "/nav pill/menu.svg",
+    icon: adminAssetPath("/nav pill/menu.svg"),
     isWhiteDefault: false,
     iconSize: "w-[24px] h-[20px]",
   },
@@ -24,7 +25,7 @@ const LEFT_TABS = [
     id: "analytics",
     label: "Analytics",
     href: "/analytics",
-    icon: "/nav pill/analytics.svg",
+    icon: adminAssetPath("/nav pill/analytics.svg"),
     isWhiteDefault: false,
     iconSize: "w-[24px] h-[14px]",
   },
@@ -133,7 +134,7 @@ export default function MobileBottomNav() {
       >
         <div className="w-[24px] h-[24px] flex items-center justify-center">
           <img
-            src="/nav pill/orders.svg"
+            src={adminAssetPath("/nav pill/orders.svg")}
             alt="Orders"
             style={{
               filter: isOrdersActive ? "brightness(0) invert(1)" : "none",
