@@ -112,7 +112,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                 {/* Left Brand Logo */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/qissa/images/logo-text.png"
+                  src="/coco-n-curry/images/logo-text.png"
                   alt="COCO N CURRY"
                   className="w-[161px] h-[64px] object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                 />
@@ -161,7 +161,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                       <div className="w-[20px] h-[20px] flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/qissa/icons/location.svg"
+                          src="/coco-n-curry/icons/location.svg"
                           alt=""
                           className="w-[16px] h-[20px] object-contain"
                           aria-hidden="true"
@@ -198,7 +198,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                       <div className="w-[20px] h-[20px] flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/qissa/icons/Menu.svg"
+                          src="/coco-n-curry/icons/Menu.svg"
                           alt=""
                           className="w-[17px] h-[14px] object-contain"
                           aria-hidden="true"
@@ -235,7 +235,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                       <div className="w-[20px] h-[20px] flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/qissa/icons/call.svg"
+                          src="/coco-n-curry/icons/call.svg"
                           alt=""
                           className="w-[15px] h-[17px] object-contain"
                           aria-hidden="true"
@@ -278,7 +278,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                       <div className="w-[20px] h-[20px] flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/qissa/icons/instagram.svg"
+                          src="/coco-n-curry/icons/instagram.svg"
                           alt=""
                           className="w-[16px] h-[16px] object-contain"
                           aria-hidden="true"
@@ -315,7 +315,7 @@ export const HamburgerMenuModal: React.FC<HamburgerMenuModalProps> = ({
                       <div className="w-[20px] h-[20px] flex items-center justify-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/qissa/icons/facebook.svg"
+                          src="/coco-n-curry/icons/facebook.svg"
                           alt=""
                           className="w-[16px] h-[16px] object-contain"
                           aria-hidden="true"

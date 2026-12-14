@@ -366,7 +366,7 @@ export default function DuasPage() {
           aria-label="COCO N CURRY Home"
         >
           <img
-            src="/qissa/images/logo-text.png"
+            src="/coco-n-curry/images/logo-text.png"
             alt="COCO N CURRY"
             className="w-[151px] h-[54px] object-contain"
           />

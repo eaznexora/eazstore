@@ -111,7 +111,7 @@ export default function TimetablePage() {
           aria-label="COCO N CURRY Home"
         >
           <img
-            src="/qissa/images/logo-text.png"
+            src="/coco-n-curry/images/logo-text.png"
             alt="COCO N CURRY"
             className="w-[151px] h-[54px] object-contain"
           />
@@ -162,7 +162,7 @@ export default function TimetablePage() {
           aria-label="View Ramadan Special Offers on WhatsApp"
         >
           <img
-            src="/qissa/images/special-offers-banner.png"
+            src="/coco-n-curry/images/special-offers-banner.png"
             alt="Ramadan Special Offers"
             className="w-full h-full object-cover"
           />
@@ -180,7 +180,7 @@ export default function TimetablePage() {
           aria-label="View Ramadan Special Offers on WhatsApp"
         >
           <img
-            src="/qissa/images/special-offers-banner.png"
+            src="/coco-n-curry/images/special-offers-banner.png"
             alt="Ramadan Special Offers"
             className="w-full h-full object-cover"
           />

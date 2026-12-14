@@ -119,7 +119,7 @@ export default function ProfilePage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/qissa/images/logo-text.png"
+            src="/coco-n-curry/images/logo-text.png"
             alt="COCO N CURRY"
             className="w-[151px] h-[54px] object-contain"
           />

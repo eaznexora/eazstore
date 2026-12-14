@@ -158,7 +158,7 @@ export const FloatingBottomNav: React.FC<FloatingBottomNavProps> = ({
             colorInterpolationFilters="sRGB"
           >
             <feImage
-              href="/qissa/images/liquid-glass-lens-map.png"
+              href="/coco-n-curry/images/liquid-glass-lens-map.png"
               result="lensMap"
             />
             <feDisplacementMap

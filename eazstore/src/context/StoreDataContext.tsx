@@ -132,7 +132,7 @@ export interface StoreBanner {
 }
 
 const DEFAULT_STORE_SETTINGS: StoreSettingsData = {
-  storeSlug: "qissa",
+  storeSlug: "coco-n-curry",
   storeName: RESTAURANT_INFO.name,
   tagline: RESTAURANT_INFO.tagline,
   logoUrl: "/images/logo-text.png",

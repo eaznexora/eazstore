@@ -6,7 +6,7 @@ export const API_BASE_URL = (
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
 
-export const STORE_SLUG = process.env.NEXT_PUBLIC_STORE_SLUG || "qissa";
+export const STORE_SLUG = process.env.NEXT_PUBLIC_STORE_SLUG || "coco-n-curry";
 
 /**
  * Resolves dish, category, banner, and uploaded asset URLs safely.

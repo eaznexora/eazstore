@@ -181,7 +181,7 @@ export const LocateQissaModal: React.FC<LocateQissaModalProps> = ({
               <div className="w-[18px] h-[22px] flex items-center justify-center shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/qissa/icons/location.svg"
+                  src="/coco-n-curry/icons/location.svg"
                   alt=""
                   className="w-[16px] h-[20px] object-contain"
                   aria-hidden="true"
@@ -207,7 +207,7 @@ export const LocateQissaModal: React.FC<LocateQissaModalProps> = ({
             {!imgError && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src="/qissa/images/qissa-map.png"
+                src="/coco-n-curry/images/qissa-map.png"
                 alt="Qissa Restaurant Google Map Location"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onError={() => setImgError(true)}

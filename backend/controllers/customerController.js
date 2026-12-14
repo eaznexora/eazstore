@@ -111,7 +111,7 @@ function serializeCustomer(doc) {
 }
 
 /**
- * GET /api/customers/profile?phone=<phone>&store=qissa
+ * GET /api/customers/profile?phone=<phone>&store=coco-n-curry
  */
 export const getCustomerProfile = asyncHandler(async (req, res) => {
   const storeSlug = getPublicStoreSlug(req);

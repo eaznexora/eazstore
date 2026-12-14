@@ -14,7 +14,7 @@ const storeSettingsSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      default: "qissa",
+      default: "coco-n-curry",
       index: true,
       trim: true,
     },

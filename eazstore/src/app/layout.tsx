@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const apiBase = (
       process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
     ).replace(/\/+$/, "");
-    const storeSlug = process.env.NEXT_PUBLIC_STORE_SLUG || "qissa";
+    const storeSlug = process.env.NEXT_PUBLIC_STORE_SLUG || "coco-n-curry";
 
     const res = await fetch(
       `${apiBase}/store?store=${encodeURIComponent(storeSlug)}`,
@@ -61,9 +61,9 @@ export async function generateMetadata(): Promise<Metadata> {
       "COCO N CURRY Digital Menu",
     ],
     icons: {
-      icon: "/qissa/images/logo-circle.png",
-      shortcut: "/qissa/images/logo-circle.png",
-      apple: "/qissa/images/logo-circle.png",
+      icon: "/coco-n-curry/images/logo-circle.png",
+      shortcut: "/coco-n-curry/images/logo-circle.png",
+      apple: "/coco-n-curry/images/logo-circle.png",
     },
     authors: [{ name: storeName }],
     openGraph: {
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: "/qissa/images/chicken-biryani.jpg",
+          url: "/coco-n-curry/images/chicken-biryani.jpg",
           width: 1200,
           height: 630,
           alt: seoTitle,
@@ -84,7 +84,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: seoTitle,
       description: seoDescription,
-      images: ["/qissa/images/chicken-biryani.jpg"],
+      images: ["/coco-n-curry/images/chicken-biryani.jpg"],
     },
   };
 }

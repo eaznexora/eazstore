@@ -10,6 +10,13 @@ import mongoose from "mongoose";
 import { connectDB } from "./config/db.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import StoreSettings from "./models/StoreSettings.js";
+import Admin from "./models/Admin.js";
+import MenuItem from "./models/MenuItem.js";
+import Category from "./models/Category.js";
+import Banner from "./models/Banner.js";
+import MealSlot from "./models/MealSlot.js";
+import Order from "./models/Order.js";
+import Customer from "./models/Customer.js";
 import authRoutes from "./routes/authRoutes.js";
 import storeRoutes from "./routes/storeRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
@@ -80,7 +87,44 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 async function ensureCocoNCurryBranding() {
-  const store = await StoreSettings.findOne({ storeSlug: "qissa" });
+  // 1. Migrate legacy storeSlug "qissa" -> "coco-n-curry" safely across all collections
+  const legacyStore = await StoreSettings.findOne({ storeSlug: "qissa" });
+  const targetStore = await StoreSettings.findOne({ storeSlug: "coco-n-curry" });
+
+  if (legacyStore && !targetStore) {
+    legacyStore.storeSlug = "coco-n-curry";
+    await legacyStore.save();
+    console.log("Migrated StoreSettings slug from qissa to coco-n-curry.");
+  }
+
+  const modelsToMigrate = [
+    ["Admin", Admin],
+    ["MenuItem", MenuItem],
+    ["Category", Category],
+    ["Banner", Banner],
+    ["MealSlot", MealSlot],
+    ["Order", Order],
+    ["Customer", Customer],
+  ];
+
+  for (const [label, Model] of modelsToMigrate) {
+    try {
+      const result = await Model.updateMany(
+        { storeSlug: "qissa" },
+        { $set: { storeSlug: "coco-n-curry" } }
+      );
+      if (result.modifiedCount > 0) {
+        console.log(
+          `Migrated ${result.modifiedCount} ${label} document(s) from qissa to coco-n-curry.`
+        );
+      }
+    } catch (err) {
+      console.warn(`Skipped storeSlug migration for ${label}: ${err.message}`);
+    }
+  }
+
+  // 2. Ensure StoreSettings branding is COCO N CURRY
+  const store = await StoreSettings.findOne({ storeSlug: "coco-n-curry" });
   if (!store) return;
 
   let changed = false;

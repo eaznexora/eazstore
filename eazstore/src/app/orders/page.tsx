@@ -362,7 +362,7 @@ export default function OrderSummaryPage() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/qissa/images/logo-text.png"
+              src="/coco-n-curry/images/logo-text.png"
               alt="COCO N CURRY"
               className="w-[151px] h-[54px] object-contain"
             />
@@ -442,7 +442,7 @@ export default function OrderSummaryPage() {
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src =
-                        "/qissa/images/chicken-biryani.jpg";
+                        "/coco-n-curry/images/chicken-biryani.jpg";
                     }}
                   />
                 </div>

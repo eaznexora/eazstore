@@ -24,14 +24,14 @@ export function getPublicStoreSlug(req) {
   if (typeof raw === "string" && raw.trim()) {
     return raw.trim().toLowerCase();
   }
-  return "qissa";
+  return "coco-n-curry";
 }
 
 /**
  * Resolves storeSlug from authenticated admin user on protected routes.
  */
 export function getAdminStoreSlug(req) {
-  return req.admin?.storeSlug || "qissa";
+  return req.admin?.storeSlug || "coco-n-curry";
 }
 
 /**

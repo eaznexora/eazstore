@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onMenuClick, onShareCl
       {/* Background Graphic Slot: Exported Figma hero-bg.png with fallback styling */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/qissa/images/hero-bg.png"
+        src="/coco-n-curry/images/hero-bg.png"
         alt="COCO N CURRY Background"
         className="absolute inset-0 w-full h-[277px] object-cover pointer-events-none"
         onError={(e) => {
@@ -140,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onMenuClick, onShareCl
           {!logoError ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
-              src="/qissa/images/logo-text.png"
+              src="/coco-n-curry/images/logo-text.png"
               alt="COCO N CURRY"
               className="w-[177px] h-[64px] object-contain object-left"
               onError={() => setLogoError(true)}

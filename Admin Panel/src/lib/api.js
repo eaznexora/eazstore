@@ -5,7 +5,7 @@ export const API_BASE_URL = (
 export const ADMIN_BASE_PATH = "/admin";
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
 export const STOREFRONT_URL = (
-  process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000/qissa"
+  process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000/coco-n-curry"
 ).replace(/\/+$/, "");
 export const TOKEN_STORAGE_KEY = "eaz_admin_token";
 

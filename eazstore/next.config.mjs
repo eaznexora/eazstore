@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: '/qissa',
-  assetPrefix: '/qissa',
+  basePath: '/coco-n-curry',
+  assetPrefix: '/coco-n-curry',
   trailingSlash: true,
   reactStrictMode: true,
   images: {

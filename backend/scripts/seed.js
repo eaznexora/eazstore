@@ -242,7 +242,7 @@ const BANNERS_SEED = [
 ];
 
 async function seed() {
-  const storeSlug = "qissa";
+  const storeSlug = "coco-n-curry";
 
   await connectDB();
 
@@ -267,7 +267,7 @@ async function seed() {
     { upsert: true, new: true, setDefaultsOnInsert: true }
   );
 
-  // 2. Upsert StoreSettings for qissa
+  // 2. Upsert StoreSettings for coco-n-curry
   await StoreSettings.findOneAndUpdate(
     { storeSlug },
     {

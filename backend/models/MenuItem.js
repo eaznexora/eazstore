@@ -22,7 +22,7 @@ const menuItemSchema = new mongoose.Schema(
   {
     storeSlug: {
       type: String,
-      default: "qissa",
+      default: "coco-n-curry",
       index: true,
       trim: true,
     },

@@ -692,7 +692,7 @@ export default function PosReceiptModal({
               <div className="flex items-center justify-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/qissa/images/logo-text.png"
+                  src="/coco-n-curry/images/logo-text.png"
                   alt={store.name}
                   className="h-7 w-auto object-contain"
                 />

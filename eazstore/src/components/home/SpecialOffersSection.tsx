@@ -19,28 +19,28 @@ const FEATURED_PRODUCTS: ProductItem[] = [
     id: "iftar-kit",
     title: "Ramadan Iftar Kit",
     desc: "Break your fast with a feast of delicious flavours and traditional favourites.",
-    img: "/qissa/images/iftar-kit.png",
+    img: "/coco-n-curry/images/iftar-kit.png",
     price: "AED 165",
   },
   {
     id: "sehri-kit",
     title: "Ramadan Sehri Kit",
     desc: "Start your fast right with a wholesome and satisfying Sehri.",
-    img: "/qissa/images/sehri-kit.png",
+    img: "/coco-n-curry/images/sehri-kit.png",
     price: "AED 135",
   },
   {
     id: "pistachio-kunafa",
     title: "Pistachio Kunafa",
     desc: "Crispy golden layers filled with rich, creamy pistachio goodness.",
-    img: "/qissa/images/pistachio-kunafa.png",
+    img: "/coco-n-curry/images/pistachio-kunafa.png",
     price: "AED 42",
   },
   {
     id: "chicken-biryani",
     title: "Chicken Dum Biryani",
     desc: "Aromatic basmati rice layered with tender chicken and rich spices.",
-    img: "/qissa/images/chicken-biryani.png",
+    img: "/coco-n-curry/images/chicken-biryani.png",
     price: "AED 52",
   },
 ];
@@ -89,7 +89,7 @@ export const SpecialOffersSection: React.FC = () => {
         {/* Exported Figma banner PNG */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/qissa/images/special-offers-banner.png"
+          src="/coco-n-curry/images/special-offers-banner.png"
           alt="Ramadan Special Offers"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           onError={(e) => {

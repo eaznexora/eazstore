@@ -18,7 +18,7 @@ export const RamadanSpecialShowcase: React.FC = () => {
     desc: "Smoky, tender & freshly roasted to perfection over live charcoal with authentic spices.",
     price: "45 AED",
     serves: "2 People",
-    image: "/qissa/images/tandoori-chicken.png",
+    image: "/coco-n-curry/images/tandoori-chicken.png",
   };
 
   const mixedGrillProduct: ProductDetailsItem = {
@@ -27,7 +27,7 @@ export const RamadanSpecialShowcase: React.FC = () => {
     desc: "An irresistible mix of smoky grilled delights including lamb seekh, chicken tikka, and charcoal chops.",
     price: "85 AED",
     serves: "3-4 People",
-    image: "/qissa/images/mixed-grill.png",
+    image: "/coco-n-curry/images/mixed-grill.png",
   };
 
   return (
@@ -35,7 +35,7 @@ export const RamadanSpecialShowcase: React.FC = () => {
       {/* Background Graphic Slot: Exported Figma ramadan-special-bg.png with overlay */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/qissa/images/ramadan-special-bg.png"
+        src="/coco-n-curry/images/ramadan-special-bg.png"
         alt="Ramadan Special Background"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-40 mix-blend-screen"
         onError={(e) => {
@@ -91,7 +91,7 @@ export const RamadanSpecialShowcase: React.FC = () => {
           <div className="w-full h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/qissa/images/tandoori-chicken.png"
+              src="/coco-n-curry/images/tandoori-chicken.png"
               alt="Tandoori Chicken"
               className="w-full h-full object-cover object-center"
               onError={(e) => {
@@ -157,7 +157,7 @@ export const RamadanSpecialShowcase: React.FC = () => {
           <div className="w-full h-[169px] rounded-[20px] overflow-hidden bg-black/20 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/qissa/images/mixed-grill.png"
+              src="/coco-n-curry/images/mixed-grill.png"
               alt="Mixed Grill Platter"
               className="w-full h-full object-cover object-center"
               onError={(e) => {

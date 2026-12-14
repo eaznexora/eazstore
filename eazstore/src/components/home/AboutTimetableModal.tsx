@@ -106,7 +106,7 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
             <div className="w-[24px] flex items-center justify-center shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/qissa/icons/location.svg"
+                src="/coco-n-curry/icons/location.svg"
                 alt=""
                 className="w-[16px] h-[20px] object-contain"
                 aria-hidden="true"
@@ -127,7 +127,7 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
             <div className="w-[24px] flex items-center justify-center shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/qissa/icons/data.svg"
+                src="/coco-n-curry/icons/data.svg"
                 alt=""
                 className="w-[16px] h-[20px] object-contain"
                 aria-hidden="true"
@@ -148,7 +148,7 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
             <div className="w-[24px] flex items-center justify-center shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/qissa/icons/calendar.svg"
+                src="/coco-n-curry/icons/calendar.svg"
                 alt=""
                 className="w-[16px] h-[16px] object-contain"
                 aria-hidden="true"
@@ -169,7 +169,7 @@ export const AboutTimetableModal: React.FC<AboutTimetableModalProps> = ({
             <div className="w-[24px] flex items-center justify-center shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/qissa/icons/clock.svg"
+                src="/coco-n-curry/icons/clock.svg"
                 alt=""
                 className="w-[16px] h-[16px] object-contain"
                 aria-hidden="true"

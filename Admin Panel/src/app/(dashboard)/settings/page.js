@@ -747,7 +747,7 @@ export default function SettingsPage() {
                       Google Search Preview
                     </span>
                     <p className="text-[12px] text-[#016766]">
-                      https://eazstore.online/qissa
+                      https://eazstore.online/coco-n-curry
                     </p>
                     <p className="text-[17px] font-medium text-[#1A0DAB] leading-snug">
                       {storeForm.seoTitle ||
